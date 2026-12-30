@@ -2381,9 +2381,21 @@ time line and the estimates for original solutions in
 Section~\ref{sec:rates} are analytic. The rates depend on the initial
 tail, with no rate uniform over all finite-mass data.
 
+\section*{Formalization}
+
+The partial Stage-1 formalization in Lean 4 contains 44 named theorems
+and 29 definitions and abbreviations in eight modules of the
+\texttt{Brownian} library. It proves both inequalities of
+Lemma~\ref{lem:triangle} and supplies intermediate results for
+Propositions~\ref{prop:entire}, \ref{prop:form} and~\ref{prop:trace}.
+The comparison of entire paths assumes the energy identity and coercivity.
+Coercivity, well-posedness for weak solutions, the stationary profile
+and its attraction, the rate theorem and the scalar certificates in
+\texttt{verify.py} remain open in Lean.
+
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 
