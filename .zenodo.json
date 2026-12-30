@@ -2,7 +2,7 @@
   "title": "Global Dynamical Scaling for Smoluchowski's Coagulation Equation with the Brownian Kernel",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-30",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For Smoluchowski's coagulation equation with the Brownian kernel, every mass-conserving weak solution from a nonnegative Radon measure of finite positive mass M converges after self-similar rescaling to a unique unit-mass stationary profile. After division of sizes by 1 + Mt, the normalized mass laws converge narrowly on (0, ∞), independently of the initial data and the choice of solution. Time translates in logarithmic time yield entire limiting paths with a uniform second moment bound for their number measures. A piecewise power weight gives exponential contraction of the squared distance between the Laplace transforms of their mass laws. This forces all limiting paths to coincide with a single constant path. The proof includes existence of weak solutions and derives stationary uniqueness without a perturbative stability assumption.\n\nverify.py checks the finite scalar inequalities and the generator signs in the atomic example using rational arithmetic.",
+  "description": "For Smoluchowski's coagulation equation with the Brownian kernel, we prove existence of mass-conserving weak solutions from arbitrary nonnegative Radon measures of finite positive mass M. For every such solution, dividing sizes by 1 + Mt gives narrow convergence of the normalized mass law on (0, ∞) to the same stationary probability law. The argument requires neither smoothness nor compact support of the data and assumes no uniqueness of the initial value problem. Time translates in logarithmic time yield entire limiting paths whose number measures have uniformly bounded second moments. A four-slope weight gives exponential contraction of the squared distance between the mass Laplace transforms of these paths. This gives no uniform rate for the original solutions. The proof also derives uniqueness of the unit-mass stationary number measure for smooth compactly supported tests with finite Lebesgue collision integrals.\n\nverify.py checks the finite scalar inequalities and the generator signs in the atomic example using rational arithmetic.",
   "keywords": [
     "Smoluchowski coagulation equation",
     "Brownian kernel",

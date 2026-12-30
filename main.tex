@@ -55,9 +55,10 @@ of two such paths, a continuous piecewise power weight \(w\) gives
  \qquad (u<v).
 \]
 The bound as \(u\to-\infty\) forces all limiting paths and their time
-translates to coincide. The proof is self-contained, includes existence
-of weak solutions and assumes no stationary uniqueness or perturbative
-stability result.
+translates to coincide. This estimate gives no uniform rate for the
+original solutions. We prove existence of weak solutions and stationary
+uniqueness directly, without assuming uniqueness of the initial value
+problem or perturbative stability.
 \end{abstract}
 
 \section*{Introduction}
@@ -75,10 +76,16 @@ This kernel is homogeneous of degree zero and unbounded at extreme
 size ratios. The scaling question asks whether a single change of size
 scale makes the mass distribution independent of its initial shape at
 large times. For background on scaling in aggregation see
-\cite{Leyvraz}. Menon and Pego \cite{MenonPego} studied convergence
-by transform methods for the solvable kernels. For the existence of
-self-similar profiles for homogeneous kernels see Fournier and
-Lauren\c{c}ot \cite{FournierLaurencot}.
+\cite{Leyvraz}.
+
+For the full Brownian kernel, Kaiwen Jin \cite[Theorem~1]{Jin}
+reported narrow convergence of the rescaled mass for smooth compactly
+supported initial densities of unit mass. We prove attraction for
+every mass-conserving weak solution in the class below, starting from
+any nonnegative Radon measure of finite positive mass.
+The data may have atoms, infinite particle number or infinite second
+moment. We neither assume nor prove uniqueness of the initial value
+problem.
 
 \subsection*{Weak solutions and the scaling limit}
 
@@ -104,7 +111,9 @@ is narrowly continuous on \([0,\infty)\) and the equation
 On compact positive-time intervals we take all bounded Lipschitz tests
 with \(f(0)=0\) and require locally integrable collision terms.
 For \(s=0\) we take bounded smooth tests vanishing at zero with bounded
-first and second derivatives and require integrability up to zero.
+first and second derivatives. Integrability from zero means
+\(Q(n_{\cdot};f)\in L^1(0,T)\) for every \(T>0\). No finite value of
+\(Q(n_0;f)\) is required at the endpoint.
 At mass one, a stationary number profile \(g\) in similarity variables
 gives the solution \((1+t)^{-1}(D_{1+t})_\#g\).
 
@@ -117,33 +126,102 @@ exists. For every such solution,
  \quad\text{narrowly on }(0,\infty)\quad\text{as }t\to\infty .
 \]
 The same probability measure \(\mu_*\) works for all initial data and
-all choices of solution. The measure \(g_*=\mu_*/x\) is the unique
-unit-mass stationary number profile. It has a density.
+all choices of solution. The stationary number profile \(g_*=\mu_*/x\)
+has a density. It is the unique nonnegative Radon measure \(g\) on
+\((0,\infty)\) with \(\int x\,\dd g=1\) satisfying
+\[
+ \int(f-xf')\,\dd g+Q(g;f)=0
+ \qquad\bigl(f\in C_c^\infty(0,\infty)\bigr)
+\]
+with each collision integral understood as a finite Lebesgue integral.
 \end{mainthm}
+
+\subsection*{Relation to previous work}
+
+Menon and Pego \cite{MenonPego,MenonPegoAttractor} used transforms
+and eternal solutions to study scaling for the solvable kernels
+\(2,x+y,xy\). Ca\~nizo, Lods and Throm \cite{CanizoLodsThrom}
+proved contractivity in Laplace norms for these kernels. For broader
+homogeneous families, Fournier and Lauren\c{c}ot \cite{FournierLaurencot}
+and Escobedo, Mischler and Rodriguez Ricard
+\cite[Remark~1.1 and Theorem~5.1(2)]{EscobedoMischlerRicard} proved
+existence of self-similar profiles. The measure existence theory of
+Escobedo and Mischler \cite[Theorem~2.8]{EscobedoMischler} includes
+mass-conserving solutions when the source is zero.
+Section~\ref{sec:exist} gives a construction for the precise test
+classes used here.
+
+For profile uniqueness near the constant kernel, see Niethammer and
+Vel\'azquez \cite{NiethammerVelazquez}, the corrected proof by
+Niethammer, Throm and Vel\'azquez
+\cite[Theorem~1.3]{NiethammerThromVelazquez}, and Throm
+\cite[Theorem~2.5]{Throm}. For \(2+\varepsilon[(x/y)^a+(y/x)^a]\),
+the smallness hypotheses do not establish uniqueness at the Brownian
+value \(\varepsilon=1\). Ca\~nizo and Throm
+\cite[Theorem~1.2]{CanizoThrom} proved quantitative attraction for
+small bounded perturbations under weighted integrability assumptions
+on the data. The Brownian ratio terms are unbounded.
+
+For the full kernel, Haoyuan Wu and Zechen Wang
+\cite[Theorem~1.1 and Corollary~1.2]{WuWang} reported stationary
+uniqueness, including precisely the unit-mass measure class in our
+theorem. They compare undifferentiated Bernstein transforms with a
+weight built from the mean of the two profiles. Stationary uniqueness
+alone leaves open the possibility of time-dependent limits.
+Sean Litsey \cite[Definition~1.1, Theorem~1.2 and \S~1.3]{Litsey}
+states that at each fixed mass there is at most one flux profile for
+\(x^\alpha y^\beta+x^\beta y^\alpha\), where
+\(-1<\alpha\le0\) and \(\alpha\le\beta<1\). At
+\((\alpha,\beta)=(-a,a)\) this gives only the two ratio terms.
+Litsey explicitly excludes sums such as the full Brownian kernel
+with its additional \(2\) and leaves dynamical convergence aside.
+
+Jin \cite[Theorem~1]{Jin} also reports uniqueness for stationary
+densities of unit mass with finite number and finite moment of order
+\(-1/3\). For nonnegative unit-mass data in \(C_c^\infty(0,\infty)\),
+he states existence and uniqueness among mass-conserving density
+paths continuous in \(L^1(x\,\dd x)\) with locally bounded moments of
+orders \(-2/3\) and \(5/3\). He uses the integrated equation with
+tests in \(C_c^\infty(0,\infty)\). For the difference \(f_\tau\) of
+the mass Laplace transforms of the rescaled solution and the limiting
+profile, his estimate is
+\[
+ \int_0^\infty (3+1/q) f_\tau(q)^2\,\dd q=O((1+\tau)^{-2}),
+ \qquad \tau=\log(1+t).
+\]
+Both the constant and the onset time may depend on the data.
+Approximating a measure by smooth densities at fixed times therefore
+does not by itself give convergence at large times for every weak
+solution.
 
 \subsection*{Structure of the proof}
 
-We first fix the initial law and take limits of time translates.
-Each limit has access to arbitrarily early times. Integrating a
-transform identity from the remote past then supplies the second
-moment needed for comparison (Sections~\ref{sec:compact}
-and~\ref{sec:moment}).
+Jin \cite[\S\S~3--7]{Jin} compares an orbit with its forward time
+translates. We first take limits of time translates for each fixed
+solution. Integrating a transform identity from the remote past
+supplies a uniform second moment bound on these entire limiting paths
+(Sections~\ref{sec:compact} and~\ref{sec:moment}). We can then
+compare paths obtained from different solutions and different initial
+laws.
 
 Even under this moment bound a natural quadratic energy of the
 number transforms can increase. Appendix~\ref{sec:atomic} computes
-both generator signs on the same pair of atomic laws. We differentiate
-the Bernstein transform equation in its Laplace variable. This removes
-a growth term and gives an evolution for the Laplace transform of the
-mass law. A single weight makes the fractional integral contribute a
-nonnegative quadratic form and permits a cancellation in the fractional
-derivative. The latter pairs an integration by parts with a column
-integral of a second kernel.
+both generator signs on the same pair of atomic laws. As in
+\cite[(13)--(16)]{Jin}, we differentiate the Bernstein equation to
+compare mass Laplace transforms and use positivity on ordered pairs
+of frequencies for the fractional integral. With our four-slope weight
+we control the lowest term of the series using the moment bounds.
+For the fractional derivative, Jin uses a barrier and Fourier analysis
+in the logarithm of frequency. Here a square identity and a cancellation
+between two column integrals give strict contraction of the squared
+weighted distance on entire limiting paths. The two decay estimates
+concern different weights and different classes of paths.
 
 Sections~\ref{sec:comparison}--\ref{sec:cancel} give the weighted
 estimate, with the scalar inequalities proved in Section~\ref{sec:scalar}.
-Section~\ref{sec:limit} deduces convergence and proves stationarity and
-uniqueness in the weak equation. Section~\ref{sec:exist} constructs
-solutions without assuming uniqueness of the initial value problem.
+Section~\ref{sec:limit} deduces convergence and recovers stationary
+uniqueness without invoking an external uniqueness theorem.
+Section~\ref{sec:exist} constructs weak solutions.
 All decimals in the proof denote exact rational numbers.
 
 \section{Normalization and compactness}\label{sec:compact}
@@ -155,21 +233,28 @@ For \(k>0\) use
  \qquad L(0)=1,
 \]
 and set \(H_b(t,k)=\int x^b H(kx)\,\dd n_t(x)\). For \(f(x)=H(kx)\)
-the collision difference is \(-H(kx)H(ky)\). Since \(K\ge4\),
-\(\partial_t H_0\le-2H_0^2\). Integration and monotone convergence
-as \(k\to\infty\) give
+the collision difference is \(-H(kx)H(ky)\). The integrated equation
+makes \(H_0(\cdot,k)\) absolutely continuous on \([0,T]\). Since
+\(K\ge4\), \(\partial_t H_0\le-2H_0^2\) for almost every \(t>0\).
+Integration and monotone convergence as \(k\to\infty\) give
 \[
  H_0(t,k)\le\frac{H_0(0,k)}{1+2tH_0(0,k)},\qquad
  N(t)=\int\dd n_t\le\frac1{2t}\quad(t>0).
 \]
 In particular \(H_0,H_a,H_{-a}\) are finite at positive times. The
-full identity and the bounds we need are
+identity for almost every \(t>0\) and the positive-time bounds are
 \[
  \partial_t H_0=-H_0^2-H_a H_{-a},\qquad
  H_0\le k,\quad H_a\le k^{1-a},\quad H_{-a}\le kN(t)^a .
 \]
 Indeed \(H(z)\le\min(z,1)\le z^{1-a}\), and interpolation with the
 unit mass gives \(\int x^{1-a}\,\dd n_t\le N(t)^a\).
+At time zero even \(H_{-a}(0,k)\) can be infinite. For example,
+\(n_0(\dd x)=\tfrac16 x^{-11/6}\mathbf{1}_{(0,1)}(x)\,\dd x\)
+has unit mass, but the integrand defining \(H_{-a}(0,k)\) is
+asymptotic to \((k/6)x^{-7/6}\) at zero. Thus the initial collision
+integral for \(H(k\,\cdot)\) diverges. For \(t>0\) the bound
+\(H_{-a}(t,k)\le k(2t)^{-a}\) is integrable on \((0,T)\).
 
 \subsection*{Similarity variables and tightness}
 
@@ -223,13 +308,16 @@ and use \(F_b\) for its transforms. Then \(\int\dd g_u\le1/2\),
 
 \begin{proof}
 A prime denotes the \(q\)-derivative. On compact positive \(q\)-intervals
-\(F\) has a uniformly bounded time derivative at late times by
-\eqref{eq:evolution}, since \(0\le F'\le1\), \(F_a\le q^{1-a}\)
-and \(F_{-a}\le q\) for \(t\ge1\). Equivalently, first use
-\eqref{eq:evolution} along characteristics and the Lipschitz bound in
-\(q\) to get time equicontinuity. Extract a diagonal subsequence on
-rational \(q>0\) and bounded time intervals, with uniform convergence
-there for each such \(q\).
+the right side of \eqref{eq:evolution} is uniformly bounded for \(t\ge1\),
+since \(F\le q\), \(F_a\le q^{1-a}\) and \(F_{-a}\le q\).
+Integrating along characteristics and using \(0\le F'\le1\) to return
+to the original frequency gives time equicontinuity. For each rational
+\(q>0\) and each integer \(m\ge1\), extract convergence of
+\(F(\tau_j+u,q)\) on a countable dense set of times in \([-m,m]\).
+Equicontinuity makes the convergence uniform in \(u\) on that interval.
+Diagonalizing over \(q,m\) gives one subsequence for all these choices.
+The common \(1\)-Lipschitz bound in \(q\), applied on finite rational
+nets, extends the convergence uniformly to compact frequency intervals.
 
 We give details of the measure argument since it also applies to the
 approximations in Section~\ref{sec:exist}. At each time, push the mass
@@ -240,8 +328,9 @@ points gives convergence of continuous integrals by step approximation.
 Tightness excludes endpoint mass, so this gives narrow subsequential
 limits on \((0,\infty)\).
 
-Their \(F\)-values are fixed at all rational \(q>0\), hence everywhere
-by continuity. These values determine the mass law. In fact
+Their \(F\)-values are fixed by the transform limits, since
+\(H(qx)/x\) is bounded and continuous. These values determine the
+mass law. In fact
 \[
  F'(q)=\int e^{-qx}\,\dd\mu(x),
 \]
@@ -326,7 +415,11 @@ Differentiating in \(q\) yields
  \Xi=2UE+U_+ E_-+U_- E_+ .
 \end{equation}
 Indeed, differentiating \(q\partial_q E\) supplies exactly the \(h\)
-from the growth term on the right.
+from the growth term on the right. The stationary equation for \(E\)
+before differentiation is the polarization in \cite[(3.2)]{WuWang}.
+Equation~\eqref{eq:mass} agrees with Jin's differentiated equation
+\cite[(13)]{Jin}, with his \((f,h,V,W)\) corresponding here to
+\((h,E,U_+,U_-)\).
 
 Choose the continuous positive weight
 \[
@@ -353,8 +446,19 @@ Multiplying \eqref{eq:mass} by \(wh\) and integrating by parts gives
  \frac12\frac{\dd\Dcal}{\dd\tau}
  =\int_0^\infty w\left(\frac{1-p}{2}h^2-h\Xi'\right)\dd q .
 \end{equation}
-We record the endpoint estimates that justify this identity and will
-also control the nonlocal integrals. Equal mass and \eqref{eq:moments}
+For comparison, Jin's weight \(w_J(q)=3+1/q\) gives \((qw_J)'=3\).
+To recover his energy identity \cite[(14)]{Jin}, use that weight in
+\eqref{eq:energy}, multiply by \(-1\) and integrate the mixed term by
+parts using
+\[
+ 2\int_0^\infty w_J U'Eh\,\dd q
+ =-\int_0^\infty (w_J U')'E^2\,\dd q .
+\]
+Here we keep the mixed term for the ordered-pair argument in
+Section~\ref{sec:positive}.
+
+We record the endpoint estimates that justify \eqref{eq:energy} and
+control the nonlocal integrals. Equal mass and \eqref{eq:moments}
 give \(h=O(q)\), \(h'=O(1)\) at zero. At infinity the number bound
 gives \(h=O(q^{-1})\), \(h'=O(q^{-2})\) by taking suprema of
 \(x e^{-qx}\) and \(x^2e^{-qx}\). Thus \(\Dcal\) is uniformly bounded
@@ -465,11 +569,17 @@ Use the expansion
 \]
 All coefficients are positive. Integrating the expansion for
 \((r-s)^{a-1}\) from \(s=0\) to \(q\) supplies the kernel in \(E_-\).
-For \(q<r\) the \(n\)-th term of the combined kernel, apart from
-\(aB_0d_n\), is
+This is the ordered-pair expansion in \cite[(16)]{Jin}. Indeed, write
+both kernels with the same symbolic weight \(w\), and put
+\(j=n+1\), \(V=U_+\), \(P=wV\) and \(Z=qV'/V\). On \(q<r\) the
+factor in Jin's notation becomes
 \[
- w(q)q^n r^{a-1-n}\left(U_+(q)+\frac{q U_+'(q)}{n+1}\right).
+ q^{j-1}P(q)\left(1+\frac{Z(q)}j\right)r^{a-j}
+ =w(q)q^n r^{a-1-n}\left(U_+(q)+\frac{q U_+'(q)}{n+1}\right).
 \]
+The recurrence gives \(c_j^{\mathrm{Jin}}=a d_n\), with the same
+overall factor \(B_0=1/\Gamma(1+a)\). The monotonicity test is also
+the same, with \(2j-1-a=2n+1-a\).
 Taking \(b(q)=q^{a-1-n}\) in Lemma~\ref{lem:triangle}, it suffices
 that
 \begin{equation}\label{eq:coeff}
@@ -484,7 +594,9 @@ be nondecreasing. With \(\lambda=2n+1-a\),
 For \(n\ge1\), \(\lambda-p>1\) and \(-q^2 U_+''\le 2 U_+\)
 since \(z^2\le 2(e^z-1)\). Thus the derivative is nonnegative.
 
-For \(n=0\) the derivative is governed by a single scalar function.
+For \(n=0\) the change of weight requires a different estimate
+from that in \cite[\S~4.1]{Jin}. For each of our four slopes the
+derivative is governed by a single scalar function.
 \begin{equation}\label{eq:fp}
  \begin{aligned}
  \frac{q c_0'(q)}{q^{1-a}w(q)}
@@ -596,9 +708,20 @@ The column contribution at \(r\), after factoring out
 \[
  -\int_0^r w(q)U_-'(q) k(q,r)\,\dd q .
 \]
-Both contributions are integrable by \(qU_-'\le U_-\) and the
-preceding estimates. This column cancels the \(wU_-'\) part of
-\(m'=w'U_-+wU_-'\) in \eqref{eq:column}. Explicitly,
+Before cancellation, use \(0\le w(q)U_-'(q)\le m(q)/q\).
+The row coefficient is then at most \(q^{-a}m(q)/(1-a)\).
+Splitting the column at \(r/2\) gives
+\[
+ \int_0^r w(q)U_-'(q)k(q,r)\,\dd q
+ \le C r^{-1-a}\int_0^{r/2}m(q)\,\dd q
+    +\frac2r\int_{r/2}^r m(q)(r-q)^{-a}\,\dd q .
+\]
+Both coefficients are \(O(r^{-a-1/20})\) near zero and
+\(O(r^{-1/2})\) at infinity, writing \(r\) for the outer variable.
+Thus each is integrable against \(h^2\,\dd r\). The same column
+bound up to a constant holds for \(|w'|U_-=pm/q\).
+The negative column cancels the \(wU_-'\) part of
+\(m'=w'U_-+wU_-'\) in \eqref{eq:column}, giving
 \[
  \begin{aligned}
  \Rcal\ge\frac{A_0}{2}\int_0^\infty h(r)^2\biggl[
@@ -694,9 +817,11 @@ limit, hence has this profile.
 
 \subsection*{Uniqueness from compactly supported tests}
 
-Suppose only that a nonnegative profile \(g\) of unit mass satisfies
-\eqref{eq:stationary} with \(g\) in place of \(g_*\), for smooth tests
-compactly supported in \((0,\infty)\), with finite collision integrals.
+We recover the measure uniqueness statement of
+\cite[Corollary~1.2]{WuWang} directly. Suppose only that a nonnegative
+Radon measure \(g\) of unit mass satisfies \eqref{eq:stationary} with
+\(g\) in place of \(g_*\) for all \(f\in C_c^\infty(0,\infty)\),
+with finite Lebesgue collision integrals.
 Choose a compact interval of positive \(g\)-measure and a smooth
 compactly supported test equal to the identity on a neighborhood of
 that interval. For \(y\) in the interval and all sufficiently small
@@ -909,21 +1034,21 @@ as is seen by minimizing the cubic at \(q^{1/3}=4/15\).
 For each interval \([\ell,r)\) the following table gives an upper
 bound \(C_\ell\) for \(J_0(\ell)\). The last column uses the slope
 on that interval and rounds a rational lower bound for
-\eqref{eq:middle} down to a multiple of \(10^{-3}\).
+\eqref{eq:middle} down to a multiple of \(10^{-6}\).
 \begin{center}
 \begin{tabular}{@{}rrrr@{}}
 \toprule
 \(\ell\) & \(r\) & \(C_\ell\) & Lower bound in \eqref{eq:middle}\\
 \midrule
-\(0.15\) & \(0.20\) & \(0.804\) & \(0.010\)\\
-\(0.20\) & \(0.28\) & \(0.710\) & \(0.045\)\\
-\(0.28\) & \(0.33\) & \(0.663\) & \(0.006\)\\
-\(0.33\) & \(0.44\) & \(0.601\) & \(0.020\)\\
-\(0.44\) & \(0.46\) & \(0.545\) & \(0.001\)\\
-\(0.46\) & \(0.50\) & \(0.525\) & \(0.004\)\\
-\(0.50\) & \(0.60\) & \(0.500\) & \(0.005\)\\
-\(0.60\) & \(0.76\) & \(0.462\) & \(0.012\)\\
-\(0.76\) & \(1\)    & \(0.427\) & \(0.012\)\\
+\(0.15\) & \(0.20\) & \(0.804\) & \(0.010283\)\\
+\(0.20\) & \(0.28\) & \(0.710\) & \(0.045644\)\\
+\(0.28\) & \(0.33\) & \(0.663\) & \(0.006417\)\\
+\(0.33\) & \(0.44\) & \(0.601\) & \(0.020997\)\\
+\(0.44\) & \(0.46\) & \(0.545\) & \(0.001782\)\\
+\(0.46\) & \(0.50\) & \(0.525\) & \(0.004816\)\\
+\(0.50\) & \(0.60\) & \(0.500\) & \(0.005712\)\\
+\(0.60\) & \(0.76\) & \(0.462\) & \(0.012176\)\\
+\(0.76\) & \(1\)    & \(0.427\) & \(0.012839\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -959,9 +1084,10 @@ it between consecutive multiples of \(10^{-10}\) by comparing integer
 \(n\)-th powers after clearing denominators. Factor
 \(y^{n+1-p}=y^{n-1}y^{2-p}\) in the finite sums. Lower endpoints for
 subtractions and upper endpoints for additions give upper bounds for
-\(J_0(\ell)\) strictly below the caps. With upper endpoints for
-\(r^{2/3}\) in \eqref{eq:middle}, all nine results exceed \(1/1000\)
-before rounding down.
+\(J_0(\ell)\) strictly below the caps. Use the printed caps and the
+upper endpoints for \(r^{2/3}\) in \eqref{eq:middle}. The smallest
+rounded bound is \(0.001782\) on \([0.44,0.46)\), leaving at least
+\(0.000782\) above the required \(1/1000\).
 
 \paragraph{Large arguments.}
 For \(q\ge1\), put \(c=0.44\) and \(b=c/q\).
@@ -1077,7 +1203,8 @@ depending on \(f\) times
  \le (2t)^{-a},
 \]
 by interpolation, the number bound and \(y^a\min(y,1)\le y\).
-This bound is integrable at zero. Applied to \(H(kx)\) it gives
+This bound holds for \(t>0\) and belongs to \(L^1(0,T)\).
+Applied to \(H(kx)\) it gives
 equicontinuity up to time zero. The diagonal argument in
 Section~\ref{sec:compact} on \([0,T]\), then over integer \(T\),
 gives a continuous limiting mass law with the prescribed initial
@@ -1090,9 +1217,9 @@ cutoff bounds of Section~\ref{sec:limit} apply uniformly, and
 \(K_j=K\) eventually on each compact size rectangle. Thus the
 integrated equation passes to the limit on every compact
 positive-time interval. For smooth tests the preceding integrable
-bound holds also for the limit. It controls the omitted part from
-zero to a positive starting time \(\eta\) uniformly by
-\(O_f(\eta^{1-a})\) as \(\eta\downarrow0\). All left-hand sides
+bound holds also for the limit. It controls the integral over
+\((0,\eta)\) uniformly by \(O_f(\eta^{1-a})\) as \(\eta\downarrow0\),
+without evaluating \(Q(n_0;f)\). All left-hand sides
 pass by narrow continuity, since \(f(x)/x\) is bounded and continuous
 on \((0,\infty)\). This proves existence at mass one. Reversing the
 normalization gives existence for every \(0<M<\infty\) and completes
@@ -1226,8 +1353,15 @@ The proof of convergence is analytic. The accompanying
 \texttt{verify.py} checks the moment constant in
 \eqref{eq:moments}, the polynomial coefficients and elementary bounds
 in Section~\ref{sec:scalar}, the binomial remainder and the nine
-interval inequalities with outward rounding. It also checks the
-separate atomic example in Appendix~\ref{sec:atomic}. No finite
+interval inequalities with outward rounding. It reproduces all nine
+six-decimal lower bounds in Section~\ref{sec:derivative} and identifies
+the smallest one. It also checks the separate atomic example in
+Appendix~\ref{sec:atomic}. Run it from the directory containing the
+script with Python 3.8 or later and assertions enabled.
+\begin{verbatim}
+OMP_NUM_THREADS=1 python3 -IB -W error verify.py
+\end{verbatim}
+The script uses only the standard library. No finite
 sampling of solutions enters the argument. The exponential inequality
 in Section~\ref{sec:limit} is applied only to entire limiting paths.
 No rate uniform over the original finite-mass data is asserted.
@@ -1236,12 +1370,46 @@ No rate uniform over the original finite-mass data is asserted.
 
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{CanizoLodsThrom}
+J.~A. Ca\~nizo, B.~Lods and S.~Throm,
+Contractivity for Smoluchowski's coagulation equation with solvable
+kernels,
+\href{https://arxiv.org/abs/2003.11848}{arXiv:2003.11848} (2020).
+
+\bibitem{CanizoThrom}
+J.~A. Ca\~nizo and S.~Throm,
+The scaling hypothesis for Smoluchowski's coagulation equation with
+bounded perturbations of the constant kernel,
+\emph{J. Differential Equations} \textbf{270} (2021), 285--342.
+
+\bibitem{EscobedoMischler}
+M.~Escobedo and S.~Mischler,
+Dust and self-similarity for the Smoluchowski coagulation equation,
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
+\textbf{23} (2006), 331--362.
+
+\bibitem{EscobedoMischlerRicard}
+M.~Escobedo, S.~Mischler and M.~Rodriguez Ricard,
+On self-similarity and stationary problem for fragmentation and
+coagulation models,
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
+\textbf{22} (2005), 99--125.
 
 \bibitem{FournierLaurencot}
 N.~Fournier and P.~Lauren\c{c}ot,
-On the self-similarity problem for the coagulation equation,
+Existence of Self-Similar Solutions to Smoluchowski's Coagulation Equation,
 \emph{Comm. Math. Phys.} \textbf{256} (2005), 589--609.
+\href{https://doi.org/10.1007/s00220-004-1258-5}{doi:10.1007/s00220-004-1258-5}.
+
+\bibitem{Jin}
+Kaiwen Jin,
+Uniqueness of the Brownian coagulation similarity profile and weak
+convergence of the rescaled mass,
+\href{https://github.com/yuiyuiui/AI4MResearch/blob/59fa4c525e3a8839935c8d82badc28d2aa6d45ab/papers/brownian-coagulation-profile-and-convergence/paper.pdf}{preprint},
+December 29, 2026.
+\href{https://github.com/MColbrook/AIM/pull/324}{AIM submission 324}.
 
 \bibitem{Leyvraz}
 F.~Leyvraz,
@@ -1249,16 +1417,56 @@ Scaling theory and exactly solved models in the kinetics of
 irreversible aggregation,
 \emph{Phys. Rep.} \textbf{383} (2003), 95--212.
 
+\bibitem{Litsey}
+Sean Litsey,
+Uniqueness of self-similar profiles for Smoluchowski's coagulation
+equation with kernels \(x^\alpha y^\beta+x^\beta y^\alpha\),
+\(\alpha\le0\),
+\href{https://hexagonmath.org/abs/2612.11411v1}{Hexagon 2612.11411v1},
+December 29, 2026.
+
 \bibitem{MenonPego}
 G.~Menon and R.~L. Pego,
 Approach to self-similarity in Smoluchowski's coagulation equations,
 \emph{Comm. Pure Appl. Math.} \textbf{57} (2004), 1197--1232.
 
+\bibitem{MenonPegoAttractor}
+G.~Menon and R.~L. Pego,
+The scaling attractor and ultimate dynamics for Smoluchowski's
+coagulation equations,
+\emph{J. Nonlinear Sci.} \textbf{18} (2008), 143--190.
+
+\bibitem{NiethammerThromVelazquez}
+B.~Niethammer, S.~Throm and J.~J.~L. Vel\'azquez,
+A revised proof of uniqueness of self-similar profiles to
+Smoluchowski's coagulation equation for kernels close to constant,
+\href{https://arxiv.org/abs/1510.03361v3}{arXiv:1510.03361v3} (2017).
+
+\bibitem{NiethammerVelazquez}
+B.~Niethammer and J.~J.~L. Vel\'azquez,
+Uniqueness of self-similar solutions to Smoluchowski's coagulation
+equations for kernels that are close to constant,
+\emph{J. Stat. Phys.} \textbf{157} (2014), 158--181.
+
 \bibitem{Smoluchowski}
 M.~von Smoluchowski,
 Versuch einer mathematischen Theorie der Koagulationskinetik
 kolloider L\"osungen,
-\emph{Z. Phys. Chem.} \textbf{92} (1917), 129--168.
+\href{https://cir.nii.ac.jp/crid/1573950398883182208?lang=en}{\emph{Z. Phys. Chem.}}
+\textbf{92} (1917), 129--168.
+
+\bibitem{Throm}
+S.~Throm,
+Stability and uniqueness of self-similar profiles in \(L^1\) spaces
+for perturbations of the constant kernel in Smoluchowski's coagulation
+equation,
+\emph{Comm. Math. Phys.} \textbf{383} (2021), 1361--1407.
+
+\bibitem{WuWang}
+Haoyuan Wu and Zechen Wang,
+Uniqueness of the self-similar profile for the Brownian coagulation kernel,
+Zenodo, December 28, 2026.
+\href{https://doi.org/10.5281/zenodo.25706818}{doi:10.5281/zenodo.25706818}.
 
 \end{thebibliography}
 

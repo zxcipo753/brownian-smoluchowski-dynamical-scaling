@@ -138,6 +138,8 @@ for n in range(1, N+1):
 assert min(binom) > 0
 unweighted = R(1, 2)-sum(binom[n]/(n+1) for n in range(1, N+1))
 assert unweighted > 0
+# Cross-check the tail by telescoping b_n - b_(n+1) = (1-a)*b_n/(n+1).
+assert unweighted == binom[N]*(N+a)/(N+1)/(1-a)
 tail = unweighted * powers[0]*(N+2)/(N+2-powers[0])
 
 
@@ -165,7 +167,8 @@ assert (powers[0]-1)/2 + t**3 - R(2, 5)*t**2 > margin
 
 grid = tuple(R(k, 100) for k in (15, 20, 28, 33, 44, 46, 50, 60, 76, 100))
 caps = tuple(R(k, 1000) for k in (804, 710, 663, 601, 545, 525, 500, 462, 427))
-floors = (10, 45, 6, 20, 1, 4, 5, 12, 12)
+# Last column of the middle-range table, rounded down in millionths.
+floors = (10283, 45644, 6417, 20997, 1782, 4816, 5712, 12176, 12839)
 assert len(grid) == len(caps)+1 == len(floors)+1 == 10
 assert grid[0] == cuts[0] and grid[-1] == 1 and set(cuts) <= set(grid)
 gaps = []
@@ -177,11 +180,14 @@ for j, cap in enumerate(caps):
     twice_F = 2*(1-1/exp_sum(moment*l, 8))/moment
     gap = twice_F - (1-p)/2 - R(9, 400) - R(3, 10)*enclosure(r, 2*a)[1]*cap
     assert gap > margin
-    assert 1000*gap // 1 == floors[j]
+    assert gap * 10**6 // 1 == floors[j]
     gaps.append(gap)
 assert len(gaps) == 9
-print("PASS  small q and all 9 intervening intervals; middle gap >=",
-      str(min(gaps)*10**6 // 1) + "/1000000")
+tightest = gaps.index(min(gaps))
+assert grid[tightest:tightest+2] == (R(44, 100), R(46, 100))
+assert R(floors[tightest], 10**6) - margin == R(782, 10**6)
+print("PASS  small q and all 9 intervening intervals,"
+      f" least middle bound 0.{floors[tightest]:06d} on [0.44,0.46)")
 print("PASS  scalar coercivity margin 1/1000 on (0,infinity)")
 
 # Independent generator check for the atomic pair in Appendix A.

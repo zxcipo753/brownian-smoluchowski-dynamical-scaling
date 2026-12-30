@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation below."
 type: software
 title: "Global Dynamical Scaling for Smoluchowski's Coagulation Equation with the Brownian Kernel"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 authors:
   - family-names: Peng
@@ -16,6 +16,7 @@ repository-code: "https://github.com/zxcipo753/brownian-smoluchowski-dynamical-s
 preferred-citation:
   type: article
   title: "Global Dynamical Scaling for Smoluchowski's Coagulation Equation with the Brownian Kernel"
+  version: "1.0.1"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -28,3 +29,4 @@ preferred-citation:
   month: 12
   date-published: "2026-12-30"
   url: "https://github.com/zxcipo753/brownian-smoluchowski-dynamical-scaling"
+  notes: "The original v1.0.0 preprint is archived at https://doi.org/10.5281/zenodo.25784465"
