@@ -35,30 +35,28 @@
 
 \begin{abstract}
 For Smoluchowski's coagulation equation with the Brownian kernel
-\(K(x,y)=2+(x/y)^{1/3}+(y/x)^{1/3}\), every mass-conserving weak solution
-from any nonnegative Radon initial measure of finite mass \(0<M<\infty\)
-converges after self-similar rescaling to a unique unit-mass stationary
-profile, independently of the initial data and the choice of solution, in
-the sense that
-\[
- (D_{1/(1+Mt)})_\#(x n_t/M)\longrightarrow\mu_*
- \quad\text{narrowly on }(0,\infty),\qquad D_c x=cx .
-\]
-The stationary number profile is \(\mu_*/x\). Time translates in
-logarithmic time yield entire limiting paths whose number measures have
-a uniformly bounded second moment, even for initial data with infinite
-second moment. For the difference \(h\) of the mass Laplace transforms
-of two such paths, a continuous piecewise power weight \(w\) gives
-\[
- \int_0^\infty w(q)h(v,q)^2\,\dd q
- \le e^{-(v-u)/500}\int_0^\infty w(q)h(u,q)^2\,\dd q
- \qquad (u<v).
-\]
-The bound as \(u\to-\infty\) forces all limiting paths and their time
-translates to coincide. This estimate gives no uniform rate for the
-original solutions. We prove existence of weak solutions and stationary
-uniqueness directly, without assuming uniqueness of the initial value
-problem or perturbative stability.
+\(K(x,y)=2+(x/y)^{1/3}+(y/x)^{1/3}\), every mass-conserving weak
+solution from a nonnegative Radon measure of finite positive mass \(M\)
+has the same narrow limit \(\mu_*\) on \((0,\infty)\) after normalizing
+the mass and dividing sizes by \(s=1+Mt\). We prove existence and
+uniqueness for all such data and uniqueness of the unit-mass stationary
+profile. In fact each probability on \([0,\infty)\) determines a
+unique evolution from that initial mass trace, continuously in the
+narrow topology. The rescaled number measures converge narrowly
+with weight \(x^b\) for \(b\le1\), and for \(b>1\) precisely when
+the initial mass law has finite moment of order \(b-1\).
+For \(0<\beta\le1/60\), the mass Laplace transforms converge in
+\(L^2(q^{-1/2}\,\dd q)\) at rate \(O(s^{-\beta})\) if and only if
+the initial fraction of mass \(T(s)\) in \([s,\infty)\) is
+\(O(s^{-\beta})\).
+The same equivalence holds for little \(o\) and for two-sided bounds,
+and extends to rates satisfying a one-sided power bound, including
+logarithmic decay. If \(T\) is regularly varying with index
+\(-\beta\), \(0\le\beta\le1/60\), the transform error divided by
+\(T(s)\) converges in this space to a nonzero function depending
+only on \(\beta\). Conversely, a nonzero limit under a normalization
+satisfying our power bound forces regular variation of \(T\).
+No single rate applies to all finite-mass data.
 \end{abstract}
 
 \section*{Introduction}
@@ -84,8 +82,15 @@ supported initial densities of unit mass. We prove attraction for
 every mass-conserving weak solution in the class below, starting from
 any nonnegative Radon measure of finite positive mass.
 The data may have atoms, infinite particle number or infinite second
-moment. We neither assume nor prove uniqueness of the initial value
-problem.
+moment. We also prove uniqueness from the initial mass law, even
+when some or all of that law is concentrated at size zero.
+
+The distinction between a stationary profile and a whole trajectory
+already arises at the initial time. Escobedo and Mischler
+\cite[p.~334, following (1.12)]{EscobedoMischler} asked whether
+solutions with all initial mass at zero must be self-similar.
+For the Brownian kernel it suffices to prescribe this mass trace and
+the equation at positive times.
 
 \subsection*{Weak solutions and the scaling limit}
 
@@ -134,7 +139,71 @@ has a density. It is the unique nonnegative Radon measure \(g\) on
  \qquad\bigl(f\in C_c^\infty(0,\infty)\bigr)
 \]
 with each collision integral understood as a finite Lebesgue integral.
+Moreover, writing \(s=1+Mt\) and
+\(g_\tau=(s/M)(D_{1/s})_\#n_t\), \(\tau=\log s\), we have
+\(x^b g_\tau\to x^b g_*\) narrowly as \(\tau\to\infty\) for every
+real \(b\le1\). For \(b>1\) the same conclusion holds exactly when
+\(\int x^b\,\dd n_0<\infty\). Otherwise this moment stays infinite
+at every positive time.
+
+The weak solution from \(n_0\) is unique. More generally, at mass
+one, for each probability \(\nu\) on \([0,\infty)\) there is exactly
+one narrowly continuous mass path \(x n_t\) on \(t>0\) satisfying
+the positive-time weak equation above with \(x n_t\to\nu\) narrowly
+on \([0,\infty)\) as \(t\downarrow0\). On this closed half-line
+the mass path depends narrowly continuously on \(\nu\), uniformly
+on compact time intervals including zero. For \(\nu=\delta_0\)
+we have \(n_t=t^{-1}(D_t)_\#g_*\) and \(x n_t=(D_t)_\#\mu_*\).
+The weighted convergence statements also hold for these traces,
+with \(\int x^{b-1}\,\dd\nu\) as the initial moment for \(b>1\).
 \end{mainthm}
+
+Write \(\mu_\tau=xg_\tau\), \(h(\tau,q)=\int e^{-qx}\,\dd(\mu_\tau-\mu_*)(x)\),
+and set
+\[
+ \|h\|_X^2=\int_0^\infty q^{-1/2}h(q)^2\,\dd q,\qquad
+ T(s)=\mu_0([s,\infty)).
+\]
+For a prescribed unit-mass trace take \(M=1\) and \(\mu_0=\nu\).
+
+\begin{mainthm}[Rates]
+Let \(R:[1,\infty)\to(0,\infty)\) tend to zero and satisfy
+\[
+ R(v)\le C(s/v)^{1/60} R(s)\qquad(1\le v\le s).
+\]
+For every solution of the first theorem,
+\[
+ \|h(\log s,\cdot)\|_X=O(R(s))
+ \quad\Longleftrightarrow\quad T(s)=O(R(s)).
+\]
+The equivalence also holds with \(O\) replaced on both sides by
+\(o\), or with both quantities comparable to \(R(s)\) up to positive
+constant factors.
+
+If \(T>0\) and \(T(cs)/T(s)\to c^{-\beta}\) for all \(c>0\)
+with \(0\le\beta\le1/60\), then there is a nonzero
+\(\Phi_\beta\in X\), independent of the initial law, such that
+\[
+ \frac{h(\log s,\cdot)}{T(s)}\longrightarrow\Phi_\beta
+ \quad\text{in }X .
+\]
+In particular \(\|h(\log s,\cdot)\|_X\sim\|\Phi_\beta\|_X T(s)\).
+Conversely, for \(R\) as above, if \(h(\log s,\cdot)/R(s)\) has
+a nonzero limit in \(X\), then \(T\) is regularly varying with
+index \(-\beta\) for some \(0\le\beta\le1/60\), and \(T(s)/R(s)\)
+tends to a constant \(c>0\). The limit is \(c\Phi_\beta\).
+\end{mainthm}
+
+This includes \(R(s)=s^{-\beta}\) for \(0<\beta\le1/60\), and
+every nonincreasing \(R\) tending to zero with
+\(R(cs)/R(s)\to c^{-\beta}\) for each \(c>0\), \(0\le\beta<1/60\).
+Indeed, iterate \(R(y)/R(2y)\le 2^{1/60}\) for large \(y\) and use
+monotonicity between dyadic scales. For example, a mass tail comparable
+to \(1/\log s\) gives exactly this order of decay in \(X\).
+The exponent \(1/60\) is a sufficient bound from the comparison.
+We do not assert its optimality. A time shift of the profile
+precludes the full equivalence at exponent one, as shown at the
+end of Section~\ref{sec:rates}.
 
 \subsection*{Relation to previous work}
 
@@ -148,6 +217,11 @@ and Escobedo, Mischler and Rodriguez Ricard
 existence of self-similar profiles. The measure existence theory of
 Escobedo and Mischler \cite[Theorem~2.8]{EscobedoMischler} includes
 mass-conserving solutions when the source is zero.
+Their Theorem~2.4 gives moment bounds for constructed solutions.
+Their smooth profile in Theorem~2.12(1) satisfies our stationary
+identity by their Definition~2.10 and the Brownian specialization
+following their (1.5). Our uniqueness result identifies it with
+\(g_*\).
 Section~\ref{sec:exist} gives a construction for the precise test
 classes used here.
 
@@ -190,9 +264,26 @@ profile, his estimate is
  \qquad \tau=\log(1+t).
 \]
 Both the constant and the onset time may depend on the data.
+Such paths satisfy our weak formulation. The stated moments bound
+\(\iint K\,\dd n_t\,\dd n_t\) on finite time intervals, so bounded
+pointwise approximation by smooth compactly supported tests suffices.
 Approximating a measure by smooth densities at fixed times therefore
 does not by itself give convergence at large times for every weak
 solution.
+For data with \(T(s)=O(s^{-\beta})\), \(\beta>0\),
+Section~\ref{sec:rates} also gives decay of Jin's squared norm as
+\(O(s^{-2c})\) for every \(0<c<\min(\beta,1/60)\).
+
+For initial-value uniqueness, Throm's measure theorem
+\cite[Theorem~2.7]{ThromMeasures} with \(\theta_1=\theta_2=1/3\)
+requires in particular a finite initial moment of order \(-2/3\)
+near zero. We impose no such condition. We adapt the comparison of
+number transforms in \cite[\S\S~3 and 8]{PengWuTails}, used there
+for infinite-mass profiles and related to the stationary argument
+of Wu and Wang. We give a self-contained proof in physical time.
+The difficulty at the initial trace is that the particle number
+can diverge and the denominator in the comparison can vanish.
+An interpolation with the particle number controls both effects.
 
 \subsection*{Structure of the proof}
 
@@ -214,14 +305,26 @@ we control the lowest term of the series using the moment bounds.
 For the fractional derivative, Jin uses a barrier and Fourier analysis
 in the logarithm of frequency. Here a square identity and a cancellation
 between two column integrals give strict contraction of the squared
-weighted distance on entire limiting paths. The two decay estimates
-concern different weights and different classes of paths.
+weighted distance on entire limiting paths. For the original paths
+this distance can be infinite at every finite time. At low frequencies
+we subtract a transported initial term. Its size detects the initial
+mass tail, while the remainder obeys a forced contraction estimate.
 
 Sections~\ref{sec:comparison}--\ref{sec:cancel} give the weighted
 estimate, with the scalar inequalities proved in Section~\ref{sec:scalar}.
 Section~\ref{sec:limit} deduces convergence and recovers stationary
 uniqueness without invoking an external uniqueness theorem.
-Section~\ref{sec:exist} constructs weak solutions.
+Section~\ref{sec:exist} constructs weak solutions and proves
+uniqueness from the initial trace. By dilation this gives a second
+proof of qualitative attraction, valid also for
+\(2\kappa+(x/y)^p+(y/x)^p\) with \(\kappa\ge1\) and
+\(0<p\le p_*\) for an explicit \(p_*>1/3\)
+(Proposition~\ref{prop:trace}).
+Section~\ref{sec:rates} proves the rate criterion and identifies
+the leading error by comparison with a single power-law tail for
+\(\beta>0\) and with the stationary family for \(\beta=0\).
+Comparing subsequential limits on dilated frequency intervals
+recovers regular variation from the limiting error.
 All decimals in the proof denote exact rational numbers.
 
 \section{Normalization and compactness}\label{sec:compact}
@@ -380,19 +483,30 @@ Using \(F_b(v,r)\le r m_{1+b}(v)\) we bound the right side by
 \((1-L(qx))/q\to x/2\) as \(q\downarrow0\), Fatou's inequality
 against the mass law gives \(S=\sup_u m_2(u)\le 2C<\infty\).
 
-Concavity against the mass law now gives \(m_{1+a}\le S^a\).
-Repeating the bound in \eqref{eq:past} and the Fatou argument yields
-\(S\le 2+2(S/2)^a\). Consequently every time slice satisfies
+To sharpen this bound, apply Jin's moment inequality
+\cite[Lemma~1, (9)]{Jin} to the mass law. For completeness, take
+independent \(X,Y\) of law \(\mu_u\). Symmetry and the power series
+for \(\cosh\) give
+\[
+ m_{1+a}m_{1-a}
+ =\mathbb E\cosh(a\log(X/Y))
+ \le 1+a^2(m_2m_0-1).
+\]
+Indeed \(\mathbb E\cosh(\log(X/Y))=m_2m_0\), and \(a^{2j}\le a^2\)
+for \(j\ge1\). Repeating the bound in \eqref{eq:past} and the Fatou
+argument yields
+\[
+ S\le4+2a^2(S/2-1),\qquad S\le d_*=\tfrac{17}{4}.
+\]
+For the comparison we also allow the larger class
 \begin{equation}\label{eq:moments}
  m_0\le\tfrac12,\qquad m_1=1,\qquad m_2\le D=\tfrac{47}{10}.
 \end{equation}
-Indeed, for \(S>2\) the inequality implies \((S-2)^3\le4S\),
-whereas \((D-2)^3>4D\) and \((s-2)^3/s\) increases for \(s>2\).
-The bounds \eqref{eq:moments} hold also for the arithmetic mean of
-two slices. For every such law, Jensen's inequality for the convex
+Both sets of bounds are preserved by arithmetic means.
+For every such law, Jensen's inequality for the convex
 decreasing function \(L\) gives
 \[
- F(q)=q\int L(qx)\,\dd\mu(x)\ge q L(Dq)=H(Dq)/D .
+ F(q)=q\int L(qx)\,\dd\mu(x)\ge H(dq)/d\qquad(d\ge m_2).
 \]
 
 \section{A comparison on mass transforms}\label{sec:comparison}
@@ -478,8 +592,10 @@ For any pair of number measures satisfying \eqref{eq:moments},
 with transforms as above,
 \begin{equation}\label{eq:coercive}
  \int_0^\infty w h\Xi'\,\dd q\ \ge\
- \int_0^\infty w\left(\frac{1-p}{2}+\frac1{1000}\right)h^2\,\dd q .
+ \int_0^\infty w\left(\frac{1-p}{2}+\lambda\right)h^2\,\dd q .
 \end{equation}
+Here one can take \(\lambda=1/400\), and \(\lambda=1/60\) if the
+mean law has \(m_2\le d_*\).
 \end{proposition}
 
 The proof occupies Sections~\ref{sec:positive} and~\ref{sec:cancel},
@@ -530,7 +646,9 @@ real functions and the integrals are assumed absolutely convergent.
 \end{lemma}
 
 \begin{proof}
-On a compact interval \([\ell,R]\), symmetrization in the first case
+Take \(\ell,R\) at continuity points of \(c\), using its
+right-continuous representative in the interior. On the compact
+interval \([\ell,R]\), symmetrization in the first case
 gives the factor \(c(\min(q,r))\). Up to values on null sets this is
 \[
  c(\ell)+\int_{(\ell,R]}
@@ -746,7 +864,7 @@ where
 Section~\ref{sec:derivative} proves, uniformly for every mean law
 satisfying \eqref{eq:moments}, that away from the cuts
 \begin{equation}\label{eq:scalar}
- 2U(q)+S_w(q)-\frac{1-p(q)}{2}\ \ge\ \frac1{1000}.
+ 2U(q)+S_w(q)-\frac{1-p(q)}{2}\ \ge\ \lambda .
 \end{equation}
 Combining \eqref{eq:formlower} with \eqref{eq:scalar} proves
 Proposition~\ref{prop:form}.
@@ -756,9 +874,9 @@ Proposition~\ref{prop:form}.
 \subsection*{Contraction and convergence}
 
 For two entire limiting paths, \eqref{eq:energy} and
-\eqref{eq:coercive} give \(\Dcal'\le-\Dcal/500\). In particular
+\eqref{eq:coercive} give \(\Dcal'\le-\Dcal/30\). In particular
 \[
- \Dcal(v)\le e^{-(v-u)/500}\Dcal(u)
+ \Dcal(v)\le e^{-(v-u)/30}\Dcal(u)
  \qquad(-\infty<u<v<\infty).
 \]
 The uniform bound after \eqref{eq:energy} allows \(u\to-\infty\)
@@ -877,12 +995,94 @@ necessarily zero by finiteness on the half-line. Thus
  g_*(\dd z)=\frac{J(z)}{z^2}\,\dd z .
 \]
 
+\subsection*{Entrance from dust}
+
+Suppose \(x n_t\) has trace \(\delta_0\) as in the first theorem.
+Integrating the inequality for \(H_0\) from any positive time and
+letting that time decrease to zero gives \(N(t)\le1/(2t)\).
+For fixed \(k\), \(H_0(t,k)/k\to1\) as \(t\downarrow0\), since
+\(L(kx)\) is continuous at zero. The loss is integrable there by
+the bounds in Section~\ref{sec:compact}. Now take \(s=t\) in the
+similarity variables. The calculation of \eqref{eq:defect} gives
+\eqref{eq:envelope} with no initial defect, for all \(\tau=\log t\)
+in \(\R\). Thus \eqref{eq:evolution} and the number bound hold on
+the whole line and the comparison with \(g_*\) applies directly.
+Conversely \(t^{-1}(D_t)_\#g_*\) solves the equation at positive
+times by the stationarity argument and has the required trace.
+
+\subsection*{Convergence of number measures}
+
+Return to \(s=1+t\) at mass one. Choose \(0<l<L_1\) so that an
+interval strictly inside \([l,L_1]\) has positive limiting mass.
+By narrow convergence there are \(c>0\) and \(t_0\) such that
+\(n_v([lt/2,2L_1t])\ge c/t\) for \(t\ge t_0\), \(t/2\le v\le t\).
+Indeed, on this time interval \((1+v)/t\in[1/2,2]\) for large \(t\).
+Fix \(0<r<lt/4\) and use
+\[
+ f(x)=\min(x/\epsilon,1)\psi(x/r)
+\]
+with \(\psi\) nonnegative, decreasing and Lipschitz, equal to one
+up to 1 and zero from 2 onwards. Since \(f(x)/x\) is nonincreasing,
+\(\delta f\le0\). For \(x<2r\) and \(y\) in the displayed size
+interval, \(\delta f=-f(x)\) and \(K(x,y)\ge(lt/(4r))^a\).
+Using both orders of this pair gives
+\[
+ \frac{\dd}{\dd v}\int f\,\dd n_v
+ \le -\frac ct\left(\frac{lt}{4r}\right)^a\int f\,\dd n_v .
+\]
+Integrate from \(t/2\) to \(t\), use \(N(t/2)\le1/t\), and let
+\(\epsilon\downarrow0\). In similarity variables this yields
+\[
+ g_\tau((0,z])\le C\exp(-c_1 z^{-a})
+ \qquad(0<z<l/8,\ t\ge t_0)
+\]
+for some \(c_1>0\). For a single \(t>0\) the same argument works
+with time-dependent constants, by tightness of the mass laws on
+\([t/2,t]\). Summing on dyadic intervals controls every
+negative moment near zero uniformly, also for the limit by truncation.
+At infinity \(x^b\le A^{b-1}x\) for \(x>A\), \(b<1\).
+Cutoffs and convergence of the mass laws now give the asserted
+weighted narrow convergence.
+
+For \(b>1\), put \(M_b(t)=\int x^b\,\dd n_t\) and test with
+\(f_A(x)=x\min(x^{b-1},A^{b-1})\) after subtracting \(A^{b-1}x\).
+The difference is bounded Lipschitz and the linear term cancels by
+mass conservation. Since \(f_A(x)/x\) is nondecreasing,
+\(\delta f_A\ge0\), so the truncated moment is nondecreasing even
+from time zero by narrow continuity. Letting \(A\to\infty\) proves
+the assertion for an infinite initial moment.
+
+Now assume \(M_b(0)<\infty\). For \(x\le y\) the derivative bound
+\(f_A'(v)\le b v^{b-1}\) almost everywhere yields
+\[
+ 0\le K(x,y)\delta f_A(x,y)\le C_b x^{1-a}y^{b-1+a}.
+\]
+Induct in steps of \(1-a\), writing \(d=b-1+a<b\).
+The product \(M_{1-a}(t)M_d(t)\) is locally integrable up to zero.
+For \(d\le1\) it is at most \((2t)^{b-2}\) by interpolation.
+For \(d>1\), \(M_d(0)<\infty\) and the preceding induction step
+gives local boundedness of \(M_d\), while \(M_{1-a}\le(2t)^{-a}\).
+Thus one may integrate from zero and pass to the limit by domination.
+This gives local boundedness of \(M_b\) and, after rescaling,
+\[
+ \frac{\dd}{\dd\tau}m_b(\tau)+(b-1)m_b(\tau)=Q(g_\tau;x^b)
+ \quad\text{a.e.}
+\]
+By the same induction, the right side tends to \(Q(g_*;x^b)\).
+Indeed the bound above and its transpose control both tails by
+products of the narrowly convergent measures with weights \(x^{1-a}\)
+and \(x^d\). On compact rectangles use continuity. Integrating the
+linear equation shows \(m_b(\tau)\to Q(g_*;x^b)/(b-1)\).
+By truncation the profile has finite \(b\)-moment, so applying the
+same identity to its stationary evolution identifies this limit
+with \(m_b(g_*)\). Vague convergence and convergence of total masses
+give narrow convergence of \(x^b g_\tau\), completing the induction.
+
 \section{Scalar estimates and exact certificates}\label{sec:scalar}
 
-We give the finite reductions for \eqref{eq:fp} and \eqref{eq:scalar}.
-All the rational calculations can be reproduced with
-\texttt{verify.py}. To specify the polynomial tests independently,
-write \(P(\ell+ht)=\sum_{k=0}^n b_k t^k\) on a subinterval
+We prove the sign condition in \eqref{eq:fp} and the bound
+\eqref{eq:scalar} by rational inequalities. For the polynomial tests, write
+\(P(\ell+ht)=\sum_{k=0}^n b_k t^k\) on a subinterval
 \([\ell,\ell+h]\) and form
 \[
  \beta_i=\sum_{k=0}^i b_k\frac{\binom{i}{k}}{\binom{n}{k}}
@@ -900,7 +1100,12 @@ polynomial. Define
  S_j(z)=\sum_{k=0}^j\frac{z^k}{k!},\qquad
  L_j(z)=\sum_{k=0}^j\frac{(-z)^k}{(k+1)!}.
 \]
-For \(z\ge0\), Taylor's integral remainder bounds \(e^{-z}\) below by
+For \(z\ge0\), the remainder
+\[
+ e^{\pm z}-S_j(\pm z)
+ =\frac{(\pm1)^{j+1}}{j!}\int_0^z e^{\pm u}(z-u)^j\,\dd u
+\]
+gives \(e^z\ge S_j(z)\) and bounds \(e^{-z}\) below by
 \(S_j(-z)\) for odd \(j\) and above for even \(j\). Integration at
 \(uz\) over \(0\le u\le1\) gives the corresponding bounds for \(L\)
 using \(L_j\).
@@ -958,9 +1163,10 @@ lower bound
 \end{equation}
 where \(j=10\) for \(d<0\) and \(j=9\) otherwise. Indeed \(2+d>0\)
 and the negative coefficient of \(S_{10}(-z)\) calls for an upper
-bound on the exponential. In each row \(T^3\ge x_0\). The table
-specifies the subdivision of \([0,T]\) and the lower bounds for all
-coefficients \(\beta_i\), proving the claim on this range.
+bound on the exponential. In table order \(T^3-x_0\) equals
+\(184/375,\ 6/7,\ 413/2750\), respectively. Thus \(T^3\ge x_0\),
+so the stated bounds on all \(\beta_i\) on the subdivisions of
+\([0,T]\) cover every \(0<x\le x_0\).
 
 For \(x\ge x_0\) use a lower bound \(-C\) for \(f_p(qx)\) valid for
 every \(qx\), where
@@ -969,8 +1175,9 @@ every \(qx\), where
 \]
 Indeed \(f_p\) decreases up to \(Z\), and for \(z\ge Z\ge2\) we have
 \((2-z)e^{-z}\ge-e^{-3}\) and \(L(z)+e^{-z}\le1/2+e^{-2}\).
-In each row \(B(x_0-D)>A/2+CT\). Since
-\(x^{1/3}\le T x/x_0\) on this range,
+The three values of \(B(x_0-D)-A/2-CT\) are
+\(1387/1750,\ 1909/14000,\ 169/22000\), all positive.
+Since \(x^{1/3}\le T(x/x_0)^{1/3}\le T x/x_0\) on this range,
 \[
  B(x-D)\ge B(x_0-D)\frac{x}{x_0}
  >\frac A2+C x^{1/3}.
@@ -1021,73 +1228,171 @@ the other endpoint. Applying \(U_-(qv)\le(4/5)qv\) in
 
 \paragraph{Small arguments.}
 For \(0<q\le0.15\), \(J_0(q)=J_0(0.15)<0.81\), as checked below.
-For \(q<0.15\), \(2U\ge 2q/(1+Dq)\ge q\) by the lower bound at
+For \(q<0.15\), \(2U\ge 2q/(1+Dq)\ge 7q/6\) by the lower bound at
 the end of Section~\ref{sec:moment} and \(e^{Dq}\ge1+Dq\).
 Here \((p-1)/2=1/40\). By \eqref{eq:Jbound} the left side of
 \eqref{eq:scalar} is at least
 \[
- \frac1{40}+q-\frac25 q^{2/3}>\frac1{1000},
+ \frac1{40}+\frac76 q-\frac25 q^{2/3}>\frac1{60},
 \]
-as is seen by minimizing the cubic at \(q^{1/3}=4/15\).
+as is seen by minimizing the cubic at \(q^{1/3}=8/35\).
 
-\paragraph{Middle range.}
-For each interval \([\ell,r)\) the following table gives an upper
-bound \(C_\ell\) for \(J_0(\ell)\). The last column uses the slope
-on that interval and rounds a rational lower bound for
-\eqref{eq:middle} down to a multiple of \(10^{-6}\).
+\paragraph{Integral bounds at the left endpoints.}
+Write \(p_1,\ldots,p_4\) for the slopes in decreasing order and
+\(c_1,c_2,c_3\) for the successive cuts. For \(0<x\le1\) use the
+primitive \(G_p\) and the binomial expansion
+\[
+ G_p(x)=p\int_0^x v^{-p}\Delta(v)\,\dd v,\qquad
+ \Delta(v)=\sum_{n\ge1}b_n v^n,\quad b_0=1,\quad
+ b_n=\frac{n-1+a}{n}b_{n-1}.
+\]
+Starting with the slope just to the left of \(\ell\) and adding
+the jumps on \(0<v<c_i/\ell\) gives
+\[
+ J_0(\ell)=G_{p(\ell-)}(1)+
+ \sum_{c_i<\ell}(G_{p_i}-G_{p_{i+1}})(c_i/\ell).
+\]
+In particular a cut at \(\ell\) contributes no jump to this integral.
+
+For the full integral use \(\int_0^1\Delta(v)\,\dd v=1/2\).
+Integrating the positive series term by term gives
+\[
+ \begin{aligned}
+ G_p(1)&=\frac p2+p^2\sum_{n\ge1}\frac{b_n}{(n+1)(n+1-p)}\\
+ &\le\frac p2+p^2\left(\sum_{n=1}^4\frac{b_n}{(n+1)(n+1-p)}
+                      +\frac{7b_5}{6(2-a)(6-p)}\right).
+ \end{aligned}
+\]
+Indeed \((n+2)/(n+1-p)\le7/(6-p)\) for \(n\ge5\), and the tail
+telescopes since \(0<b_n\le1\) and
+\[
+ \frac{(2-a)b_n}{(n+1)(n+2)}
+ =\frac{b_n}{n+1}-\frac{b_{n+1}}{n+2}.
+\]
+With \((b_1,\ldots,b_5)=(1/3,2/9,14/81,35/243,91/729)\), multiply
+the six summands of the upper bound by \(10^5\) and add their ceilings.
+The totals in slope order are \((80399,53424,38599,29387)\), so
+\[
+ 1000\bigl(G_{p_1}(1),G_{p_2}(1),G_{p_3}(1),G_{p_4}(1)\bigr)
+ < (804,535,386,294)\quad\text{componentwise}.
+\]
+
+For a jump from \(p\) to \(s<p\), set \(x=c_i/\ell\) and
+\[
+ D_j=\frac{jp}{j-p}x^{1-p}-\frac{js}{j-s}x^{1-s}\qquad(j\ge2).
+\]
+Since \(0<x<1\), \(D_j>0\) and \(\partial_j D_j<0\). Indeed both
+\(p x^{1-p}/(j-p)\) and \(p^2x^{1-p}/(j-p)^2\) increase with \(p\).
+The \(n\)-th term of
+\((G_p-G_s)(x)\) is \(b_n x^n D_{n+1}/(n+1)\).
+Keep \(D_2\) and bound all subsequent factors by \(D_3\). Integrating
+\(\Delta\) explicitly gives
+\[
+ (G_p-G_s)(x)\le
+ \frac{x}{6}D_2+
+ \left(\frac{3(1-(1-x)^{2/3})}{2x}-1-\frac{x}{6}\right)D_3 .
+\]
+Both coefficients are nonnegative. Each triple in the next table gives
+\(1000(t,y,k)\) with \(0<t,\ t^2\le x,\ 0\le y,\ y^3\le(1-x)^2\).
+To check \((G_p-G_s)(x)<k\), replace \((1-x)^{2/3}\)
+by \(y\) and use
+\[
+ x^{1-p}\le
+ \begin{cases}
+  1+2(p-1)(1/t-1),&p>1,\\
+  1+2(1-p)(x/t-1),&p\le1,
+ \end{cases}
+ \qquad x^{1-s}\ge\frac{1}{1+2(1-s)(1/t-1)} .
+\]
+These follow from \(u^\theta\le1+\theta(u-1)\) for \(0\le\theta\le1\)
+at \(u=\sqrt{x}\) or \(1/\sqrt{x}\), using \(t\le\sqrt{x}\le x/t\).
+For instance, at \(\ell=0.20\) we have \(x=3/4\), \(t=0.866\),
+\(y=0.396\), hence \(D_2<0.990\), \(D_3<0.614\) and
+\(0.990/8+0.083(0.614)<0.175\).
+Adding the jump bounds to the full bound in thousandths gives the
+last column \(B_\ell\), with \(1000J_0(\ell)<B_\ell\).
 \begin{center}
-\begin{tabular}{@{}rrrr@{}}
+\begin{tabular}{@{}rcccr@{}}
 \toprule
-\(\ell\) & \(r\) & \(C_\ell\) & Lower bound in \eqref{eq:middle}\\
+\(\ell\) & \(c_1=0.15\) & \(c_2=0.28\) & \(c_3=0.44\) & \(B_\ell\)\\
 \midrule
-\(0.15\) & \(0.20\) & \(0.804\) & \(0.010283\)\\
-\(0.20\) & \(0.28\) & \(0.710\) & \(0.045644\)\\
-\(0.28\) & \(0.33\) & \(0.663\) & \(0.006417\)\\
-\(0.33\) & \(0.44\) & \(0.601\) & \(0.020997\)\\
-\(0.44\) & \(0.46\) & \(0.545\) & \(0.001782\)\\
-\(0.46\) & \(0.50\) & \(0.525\) & \(0.004816\)\\
-\(0.50\) & \(0.60\) & \(0.500\) & \(0.005712\)\\
-\(0.60\) & \(0.76\) & \(0.462\) & \(0.012176\)\\
-\(0.76\) & \(1\)    & \(0.427\) & \(0.012839\)\\
+\(0.15\) & -- & -- & -- & 804\\
+\(0.20\) & \(866,396,175\) & -- & -- & 710\\
+\(0.28\) & \(731,599,126\) & -- & -- & 661\\
+\(0.33\) & \(674,667,109\) & \(921,284,101\) & -- & 596\\
+\(0.44\) & \(583,757,87\)  & \(797,509,67\)  & -- & 540\\
+\(0.46\) & \(571,768,85\)  & \(780,534,64\)  & \(978,123,80\) & 523\\
+\(0.50\) & \(547,788,79\)  & \(748,578,58\)  & \(938,243,63\) & 494\\
+\(0.60\) & \(500,825,70\)  & \(683,657,48\)  & \(856,414,45\) & 457\\
+\(0.76\) & \(444,863,62\)  & \(606,736,37\)  & \(760,561,32\) & 425\\
 \bottomrule
 \end{tabular}
 \end{center}
-For \(q\in[\ell,r)\), the quantity
+
+\paragraph{Middle range.}
+On each \([\ell,r)\) below, use the right-hand slope \(p=p(\ell)\).
+Since \(J_0(q)\le J_0(\ell)<B_\ell/1000\le C_\ell\) and
+\(U(q)\ge H(Dq)/D\ge(1-1/S_8(D\ell))/D\), \eqref{eq:Jbound}
+bounds the left side of \eqref{eq:scalar} from below by
 \begin{equation}\label{eq:middle}
  \frac{2}{D}\left(1-\frac1{S_8(D\ell)}\right)
- -\frac{1-p}{2}-\frac9{400}-\frac3{10}r^{2/3} C_\ell
+ -\frac{1-p}{2}-\frac9{400}-\frac3{10}r^{2/3} C_\ell .
 \end{equation}
-is a lower bound for the left side of \eqref{eq:scalar}, by
-\eqref{eq:Jbound}, monotonicity of \(J_0\) and \(U\ge H(Dq)/D\).
-
-Here is the explicit rule to verify the table. In
-\(\Delta(v)=\sum_{n\ge1} b_n v^n\) use \(b_0=1\) and
-\(b_n=b_{n-1}(n-1+a)/n\) from the binomial expansion. Split
-\([0,1]\) at those of \(0.15/\ell,0.28/\ell,0.44/\ell\) that
-lie in its interior. For each resulting interval \([u,v]\) with
-constant value \(p\) of \(p(\ell\,\cdot)\) on its interior, add
+To bound the Taylor sum by integer arithmetic, set \(N=10^6\),
+\(N_8=N\) and \(N_{j-1}=N+\lfloor D\ell N_j/j\rfloor\)
+for \(j=8,\ldots,1\). Omitting the floors gives \(N S_8(D\ell)\)
+in place of \(N_0\), so \(S_8(D\ell)\ge N_0/N\). Thus the following
+three rational comparisons give \(g_\ell\) as a lower bound in
+\eqref{eq:middle}.
 \[
- \sum_{n=1}^{64} b_n p\frac{v^{n+1-p}-u^{n+1-p}}{n+1-p}.
+ \lambda_\ell\le\frac{2(N_0-N)}{D N_0},\quad
+ \rho_r^3\ge r^2,\quad
+ g_\ell\le \lambda_\ell-\frac{1-p}{2}-\frac9{400}-\frac3{10}\rho_r C_\ell
+ <g_\ell+10^{-6}.
 \]
-Then add just once the upper bound for all omitted terms
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(\ell\) & \(r\) & \(C_\ell\) & \(N_0\) & \(\lambda_\ell\) & \(\rho_r\) & \(g_\ell\)\\
+\midrule
+\(0.15\) & \(0.20\) & \(0.804\) & 2023846  & \(0.2152728\) & \(0.341996\) & \(0.010283\)\\
+\(0.20\) & \(0.28\) & \(0.710\) & 2559978  & \(0.2593070\) & \(0.427995\) & \(0.045644\)\\
+\(0.28\) & \(0.33\) & \(0.663\) & 3728439  & \(0.3114005\) & \(0.477540\) & \(0.006417\)\\
+\(0.33\) & \(0.44\) & \(0.601\) & 4716012  & \(0.3353006\) & \(0.578498\) & \(0.020997\)\\
+\(0.44\) & \(0.46\) & \(0.545\) & 7906596  & \(0.3717120\) & \(0.595898\) & \(0.001782\)\\
+\(0.46\) & \(0.50\) & \(0.525\) & 8684887  & \(0.3765350\) & \(0.629961\) & \(0.004816\)\\
+\(0.50\) & \(0.60\) & \(0.500\) & 10477754 & \(0.3849190\) & \(0.711379\) & \(0.005712\)\\
+\(0.60\) & \(0.76\) & \(0.462\) & 16734080 & \(0.4001028\) & \(0.832804\) & \(0.012176\)\\
+\(0.76\) & \(1\)    & \(0.427\) & 35191048 & \(0.4134398\) & \(1\)        & \(0.012839\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at \(\ell=0.44\) the integral uses
+\(B_\ell=386+87+67=540\), while the interval uses \(p=1/2\).
+Thus \eqref{eq:middle} is at least
 \[
- \frac{(21/20)\,66}{66-21/20}
- \left(\frac12-\sum_{n=1}^{64}\frac{b_n}{n+1}\right).
+ 0.3717120-\tfrac14-\tfrac9{400}-\tfrac3{10}(0.595898)(0.545)
+ =0.001782677 .
 \]
-Indeed \(\int_0^1\Delta(v)\,\dd v=1/2\), and for \(n\ge65\) the
-ratio of the integral of \(v^n\) weighted by
-\((21/20)v^{-21/20}\) to its unweighted integral is
-\((21/20)(n+1)/(n+1-21/20)\), at most the displayed prefactor.
+The smallest \(g_\ell\) is \(0.001782\) on \([0.44,0.46)\), leaving
+\(0.000782\) above \(1/1000\). On this interval alone, using
+\(B_\ell/1000=0.540\) in place of \(0.545\) adds
+\((3/10)(0.595898)(0.005)\), bringing the bound above \(1/400\).
+All other rows already exceed \(1/400\).
 
-For each fractional power \(y^{m/n}\) in these computations, bracket
-it between consecutive multiples of \(10^{-10}\) by comparing integer
-\(n\)-th powers after clearing denominators. Factor
-\(y^{n+1-p}=y^{n-1}y^{2-p}\) in the finite sums. Lower endpoints for
-subtractions and upper endpoints for additions give upper bounds for
-\(J_0(\ell)\) strictly below the caps. Use the printed caps and the
-upper endpoints for \(r^{2/3}\) in \eqref{eq:middle}. The smallest
-rounded bound is \(0.001782\) on \([0.44,0.46)\), leaving at least
-\(0.000782\) above the required \(1/1000\).
+When \(m_2\le d_*\), Jensen's inequality improves the lower bound
+for \(2U\) over \(2H(Dq)/D\) by at least
+\[
+ A(q)=2\int_0^q (e^{-d_*v}-e^{-Dv})\,\dd v .
+\]
+This gain is increasing. At \(q=0.15,0.28\), respectively,
+\[
+ A(q)\ge 2\left(\frac{1-S_8(-d_*q)}{d_*}
+                 -\frac{1-S_7(-Dq)}{D}\right)
+ >\begin{cases}0.0065 & (q=0.15),\\0.0159 & (q=0.28).\end{cases}
+\]
+Thus the first two rows give at least \(0.010283+0.0065\), and
+the others at least \(0.001782+0.0159\), both above \(1/60\).
 
 \paragraph{Large arguments.}
 For \(q\ge1\), put \(c=0.44\) and \(b=c/q\).
@@ -1122,13 +1427,14 @@ in \eqref{eq:remainder} is at most
  \frac{21}{40}\int_0^b v^{1-21/20}\,\dd v
  =\frac3{10}\frac{21}{38}c^{3/2}q^{-5/6}<\frac1{20}.
 \]
-Finally \(2U\ge2H(D)/D>2/5\), using \(S_8(D)\), and
+Finally \(2U\ge2H(D)/D>0.41\), using \(S_8(D)\), and
 \[
- \frac25-\frac14-\frac7{80}-\frac1{20}>\frac1{1000}.
+ 0.41-\frac14-\frac7{80}-\frac1{20}>\frac1{60}.
 \]
-This completes \eqref{eq:scalar}.
+This completes \eqref{eq:scalar}, with a uniform strict margin in
+the case \(m_2\le d_*\).
 
-\section{Existence in the stated weak class}\label{sec:exist}
+\section{The initial value problem}\label{sec:exist}
 
 We construct a solution without using any uniqueness theory for the
 initial value problem. Continue to take mass one. Restrict the initial
@@ -1222,8 +1528,692 @@ bound holds also for the limit. It controls the integral over
 without evaluating \(Q(n_0;f)\). All left-hand sides
 pass by narrow continuity, since \(f(x)/x\) is bounded and continuous
 on \((0,\infty)\). This proves existence at mass one. Reversing the
-normalization gives existence for every \(0<M<\infty\) and completes
-the proof of the theorem.
+normalization gives existence for every \(0<M<\infty\).
+
+\subsection*{Initial mass traces}
+
+We now give a second route to qualitative convergence, by uniqueness
+at the initial time. It works for a range of ratio powers. In the rest
+of this section \(p\) denotes a constant exponent. Put
+\[
+ d_0(p)=1,\qquad d_n(p)=(1-p/n)d_{n-1}(p),\qquad
+ S(p)=\sum_{n\ge2}\frac{d_n(p)}{2n-1}.
+\]
+There is a unique \(p_*\in(1/3,3-\sqrt7)\) with \(S(p_*)=1\).
+Indeed \(d_n(p)\downarrow0\) for \(0<p<1/2\) by divergence of
+the harmonic series, and
+\[
+ \frac{d_n(p)}{2n-1}
+ =\frac{n-p}{p(2n-1)}(d_{n-1}(p)-d_n(p)).
+\]
+The factor decreases from \((2-p)/(3p)\) to \(1/(2p)\).
+Summation gives
+\((1-p)/(2p)<S(p)<(2-p)(1-p)/(3p)\).
+The series is continuous by domination on compact subintervals
+and strictly decreasing term by term.
+
+\begin{proposition}\label{prop:trace}
+For \(K=2\kappa+(x/y)^p+(y/x)^p\), \(\kappa\ge1\), \(0<p\le p_*\),
+every probability \(\nu\) on \([0,\infty)\) is the initial mass trace
+of exactly one unit-mass solution of the positive-time problem.
+The mass paths depend narrowly continuously on \(\nu\) on the closed
+half-line, uniformly on compact time intervals including zero.
+For each such kernel, the mass law at time \(t\), rescaled by \(1/t\),
+converges narrowly on \((0,\infty)\) as \(t\to\infty\) to the
+time-one law from \(\delta_0\).
+\end{proposition}
+
+\begin{proof}
+The construction above applies with \(a\) replaced by \(p\), since
+\(4\le K\le (2\kappa+2)(y/x)^p\) for \(x\le y\). Only constants in
+the upper bounds change. Approximate \(\nu\) by pushing it forward
+under \(x\mapsto\min(j,\max(x,1/j))\). On the closed half-line only
+upper tightness is needed, and the initial defect tends uniformly
+to zero for any tight family of traces. The compactness argument
+uses \(H(qx)/x=qL(qx)\) at zero as well, allowing the endpoint
+\(e^{-x}=1\) in Section~\ref{sec:compact}. At \(t>0\), truncating
+\(1/x\) gives the same bound \(N(t)\le1/(2t)\), excluding an atom
+of mass at zero. Thus on positive-time intervals bounded away from
+zero the previous cutoff argument gives the equation on the open
+half-line.
+
+For any such solution, integration from positive times gives the
+number bound as in Section~\ref{sec:limit}. Write
+\(H^{\mathrm{in}}(q)=q\int L(qx)\,\dd\nu(x)\). Since
+\(-\partial_t H_0=\kappa H_0^2+H_p H_{-p}\), we have
+\[
+ 0\le H^{\mathrm{in}}(q)-H_0(t,q)
+ \le \kappa tq^2+C t^{1-p}q^{2-p}.
+\]
+The bounds on the loss give the same equicontinuity and compactness
+for solutions with converging traces. Hence uniqueness will also give
+continuous dependence by subsequence extraction.
+
+\paragraph{Comparison at positive times.}
+For two solutions from the same trace let \(P,A,B\) be the means
+of \(H_0,H_p,H_{-p}\) and \(E,E_+,E_-\) their respective differences.
+Then
+\[
+ \partial_t E=-2\kappa P E-A E_--B E_+,\qquad
+ \partial_t A\ge-2(\kappa+1)P A .
+\]
+For the latter inequality test with \(f(x)=x^pH(qx)\). Capping this
+function at a constant gives admissible tests with a common Lipschitz
+bound. On \(x\le y\) the collision integrands are dominated by
+\(C_q x^{1-p}y^p\), integrable locally in positive time. Expanding
+\(H(q(x+y))\) gives
+\[
+ -\delta f\le [x^p+y^p-(x+y)^p]H(qx)H(qy)
+ \le \min(x^p,y^p)H(qx)H(qy).
+\]
+Since \(K\min(x^p,y^p)\le(\kappa+1)(x^p+y^p)\), this gives
+\(\partial_t H_p\ge-(\kappa+1)H_0 H_p\) for each input. Averaging
+and bounding the sum of products by the product of sums gives the
+claim. Consequently, for \(k=2-p\),
+\[
+ \partial_t(E^2/A)\le -2(E E_-+(B/A)E E_+),\qquad
+ \mathcal H(t)=\int_0^\infty q^{-k}\frac{E^2}{A}\,\frac{\dd q}q .
+\]
+Here the remaining term is \(-2(\kappa-1)PE^2/A\).
+
+We check the endpoints on any compact positive-time interval.
+There \(P,A\ge c\min(q,1)\) by tightness on the open half-line,
+\(P,A\) are bounded and \(B\le C\min(q,q^p)\).
+As \(q\downarrow0\) the common trace gives
+\[
+ |E|+q|E'|\le Cq^{2-p},\qquad |E_+|\le C q .
+\]
+For the first derivative use \(0\le qH_b'\le H_b\) inside the time
+integral of the loss. For the last bound use the third formula of
+\eqref{eq:fractional} with \(a=p\), \(h=E'\). It follows directly
+by integrating \(H(qx)=\int_0^q xe^{-rx}\,\dd r\) and translating
+the second term in the fractional difference, or by applying the
+formula first to measures on compact size intervals. In the latter
+argument \(h\) for the restrictions is uniformly bounded by
+\(C\min(1,1/q)\), enough for dominated convergence at fixed \(q\).
+For the difference itself the contributions up to \(2q\) are
+\(O(q^{2-2p})\), that from \(2q\) to 1 is bounded by
+\(Cq\int_{2q}^1r^{-2p}\,\dd r\), and the rest is \(O(q)\).
+
+\paragraph{Sign of the two cross terms.}
+Take \((u,V,W)=(E,E_-,q^{-k})\) or \((E_+,E,q^{-k}B/A)\).
+In either case put
+\[
+ f(\log q)=\sqrt{q^p W(q)}\,u(q),\qquad
+ m(\log q)=\tfrac12(p-qW'/W).
+\]
+The endpoint bounds give exponential decay of \(f\) at both ends.
+Moreover \(1/2\le m\le1\). For the second choice, the logarithmic
+slopes of \(B,A\) are averages of the decreasing function
+\(qx/(e^{qx}-1)\in(0,1)\). Tilting the first average by the
+increasing factor \(x^{2p}\) gives the second, so
+\(0\le qB'/B-qA'/A\le1\).
+
+For a bounded nonnegative measurable function \(j\) on the logarithmic line
+write
+\[
+ Q_j=\int_{x<y}f(x)f(y)\exp\!\left(-\int_x^y j\right)\dd x\,\dd y .
+\]
+We claim
+\[
+ \Gamma(p)\int_0^\infty W u V\,\frac{\dd q}q
+ =\sum_{n\ge1}d_n(p) Q_{n-m}-Q_m\ge0 .
+\]
+Indeed, integrating \(e^{-rx}r^{p-1}\) for each positive input gives
+\[
+ \begin{aligned}
+ \Gamma(p)V(q)&=\int_0^\infty[u(q+r)-u(r)]r^{p-1}\,\dd r\\
+ &=\int_q^\infty[(r-q)^{p-1}-r^{p-1}]u(r)\,\dd r
+   -\int_0^q r^{p-1}u(r)\,\dd r .
+ \end{aligned}
+\]
+Cutting off before translation is justified by boundedness of \(u\).
+Ordering the two logarithms as \(x<y\), the coefficients of
+\(f(x)f(y)\) are
+\[
+ [(1-e^{x-y})^{p-1}-1]\exp\!\left(\int_x^y m\right),
+ \qquad -\exp\!\left(-\int_x^y m\right).
+\]
+The first is \(O((y-x)^{p-1})\) near the diagonal and bounded
+elsewhere. Thus \(f\in L^1\cap L^2\) justifies the binomial
+expansion and all integrations absolutely, uniformly on the time
+interval under consideration.
+
+For \(j\) bounded below by a positive constant, set
+\(P_j(y)=\int_{-\infty}^y f(x)\exp(-\int_x^y j)\,\dd x\).
+Then \(P_j'=f-jP_j\) and \(P_j\) decays at both ends, so
+\(Q_j=\int jP_j^2\ge0\). Adding a positive constant to \(j\) and
+passing to the limit gives positivity also when \(j\) can vanish.
+If \(m\le j\le C m\), integrating the derivative of \(P_m P_j\)
+gives
+\[
+ Q_j+Q_m=\int(j+m)P_jP_m
+ \le(\sqrt C+1/\sqrt C)\sqrt{Q_j Q_m}.
+\]
+Thus \(Q_j\ge Q_m/C\). For \(n\ge2\) take \(j=n-m\), \(C=2n-1\).
+The sum from \(n=2\) onwards is at least \(S(p)Q_m\ge Q_m\),
+and \(Q_{1-m}\ge0\). This proves the claim. Integrate the comparison
+in time on a finite frequency interval and then remove the endpoints
+by the preceding bounds. It follows that \(\mathcal H\) is
+nonincreasing.
+
+\paragraph{Vanishing at the initial time.}
+The loss estimate gives \(|E|\le C t^{1-p}q^{2-p}\) for \(tq\le1\).
+For \(tq\ge1\) the number bound gives the same inequality. With
+\(\bar n_t\) the mean number measure, H\"older's inequality gives
+\[
+ P^{1+p}\le A\left(\int H(qx)x^{-1}\,\dd\bar n_t(x)\right)^p
+ \le A(q/(2t))^p .
+\]
+For \(0<t\le1\), \(P(t,1)\) is bounded below by continuity and
+\(H^{\mathrm{in}}(1)>0\). Thus \(P\ge c q\) for \(q\le1\) by concavity.
+For \(q\ge1\) use \(P\ge |E|/2\) instead. This yields
+\[
+ q^{-k}E^2/A\le C
+ \begin{cases}
+  t^{2-3p}q^{1-p},&0<q\le1,\\
+  t^{(1-p)^2-p}q^{-p(1-p)},&q\ge1 .
+ \end{cases}
+\]
+Both time exponents are positive since \(p<3-\sqrt7<3/8\).
+Integration against \(\dd q/q\) gives \(\mathcal H(t)\to0\).
+Consequently \(E=0\) everywhere and the mass laws agree.
+
+Finally, if the mass path is \(\rho_t=x n_t\), then
+\((D_{1/R})_\#\rho_{Rt}\) is the path from \((D_{1/R})_\#\nu\),
+by homogeneity. The latter trace tends to \(\delta_0\) as
+\(R\to\infty\). Continuous dependence at time one proves the
+convergence, also on the open half-line by the uniform number bound.
+The same scaling identity makes the path from \(\delta_0\)
+self-similar.
+\end{proof}
+
+Take \(p=a\), \(\kappa=1\). For smooth tests the integrable bound
+above gives the identity down to zero with initial value
+\[
+ f'(0)\nu(\{0\})+\int_{(0,\infty)} f(x)x^{-1}\,\dd\nu(x).
+\]
+For any trace, the time-one law from dust is \(\mu_*\) by
+Section~\ref{sec:limit}, and changing the dilation from \(1/t\)
+to \(1/(1+t)\) preserves the limit. Hence the weighted convergence
+proof there applies as well. Its only test needed at time zero is
+\(f_A(x)/x\) against the mass law, continuous at zero with value zero.
+This completes the first theorem. The quantitative comparison below
+is specific to the Brownian kernel.
+
+\section{Rates and the initial mass tail}\label{sec:rates}
+
+Work at mass one and put \(\gamma=1/60\). Compare the rescaled
+solution with \(g_*\), using \(U_b\) for their mean transforms and
+\(h\) for the difference of the mass transforms. Two difficulties
+arise before taking limits. The mean may have infinite second moment,
+and \(h\) need not belong to \(L^2(w\,\dd q)\), whose norm we denote
+by \(\|\cdot\|_w\). We deal with these issues separately.
+
+\subsection*{Coercivity along the original orbit}
+
+For \(\tau>0\) and a real \(C^1\) function \(z\) on \((0,\infty)\) with
+\(|z|+q|z'|=O(1)\) at zero and \(O(q^{-1})\) at infinity, define
+\(\mathcal L_\tau z\) by the expansion of \(\Xi'\) in
+Section~\ref{sec:positive}, replacing \(h\) by \(z\), \(E\) by
+\(\int_0^q z(r)\,\dd r\) and using \eqref{eq:fractional} for the
+other four factors. Thus \(\mathcal L_\tau h=\Xi'\). The representations
+still hold at positive times without a second moment. Apply the
+first two to each law separately at \(q>0\), then integrate from
+zero. In the integration by parts for \(E_+\), boundedness of \(h\)
+and \(q h'\) suffices since the primitive kernel is \(O(r^{1-a})\)
+near zero.
+We claim that for some \(\gamma<\lambda<1/40\) and all
+sufficiently large \(\tau\),
+\begin{equation}\label{eq:late}
+ \int_0^\infty w z\,\mathcal L_\tau z\,\dd q
+ \ge \int_0^\infty w\left(\frac{1-p}{2}+\lambda\right)z^2\,\dd q
+\end{equation}
+whenever \(|z|+q|z'|\) is \(O(q^{1-a})\) at zero and \(O(q^{-1})\)
+at infinity. The entry time is independent of \(z\).
+
+First, \(m_0(g_*)<1/2\). Indeed \(F\ge F^2+F_+F_-\) for the
+stationary profile. Letting \(q\to\infty\) gives
+\(m_0\ge m_0^2+m_a m_{-a}>2m_0^2\) by strict Cauchy--Schwarz,
+since the profile has a density. Thus the mean has number at most
+\(1/2\) eventually. At zero the mean satisfies
+\[
+ U\le q,\qquad U_+\le q^{1-a},\qquad U_-\le q,
+ \qquad q^j|U_b^{(j)}|\le C_j U_b \quad(j=1,2),
+\]
+by \(y^j e^{-y}\le C_j H(y)\). The bounds at infinity are as
+before. In particular the estimates for \(m=wU_-\) and \(J_m\)
+in Section~\ref{sec:cancel} are unchanged. All the absolute
+integrals used there still converge, since
+\(\int |z'|J_m<\infty\) and \(z\) is bounded. For the ordinary
+triangles, the absolute integrals defining \(h_-,E_-,E\) with
+\(|z|\) in place of \(h\) are \(O(1),O(q),O(q)\) at zero and
+\(O(q^{a-1}),O(q^a),O(1+\log q)\) at infinity, respectively.
+These follow by splitting at \(2q\) and 1. The lower integral for
+\(E_+\) is bounded. Together these estimates justify the expansion
+and all the integrations in Sections~\ref{sec:positive}--\ref{sec:cancel}.
+
+The scalar bound still holds with a fixed positive surplus over
+\(\gamma\) for large \(\tau\). Indeed, the second moment entered
+that bound only through the lower estimates on \(2U\).
+On \([0,1]\), \(U(q)/q\) converges uniformly to the corresponding
+stationary ratio, including the value 1 at zero. This follows from
+narrow convergence applied to \(L(qx)\), then monotonicity in \(q\)
+and continuity of the limit. The stationary ratio admits the bound
+with \(d_*\) and the strict margins of Section~\ref{sec:derivative}.
+For \(q\ge1\) it suffices to use \(U(q)\ge U(1)\).
+
+Only the \(n=0\) triangle requires further care. Fix \(0<\delta<0.15\).
+For sufficiently large \(\tau\), \(c_0\) is nondecreasing on
+\([\delta,\infty)\). Indeed on each of the first three ranges
+intersected with \([\delta,0.44]\), the integral in \eqref{eq:fp}
+converges uniformly to its stationary value. The integrand is
+continuous and uniformly small at both size endpoints, since
+\(f_p(y)=O(1/y)\) at infinity. The stationary value is strictly
+positive by \eqref{eq:minorant} and \(d_*<D\). The final slope
+needs no moment estimate.
+
+Put \(b(q)=q^{a-1}\), \(V(q)=\int_q^\infty b(r)z(r)\,\dd r\).
+The triangle without its constant factor \(aB_0\) is
+\(\int c_0 b z V\). Its part above \(\delta\) is at least
+\(c_0(\delta)V(\delta)^2/2\), by Lemma~\ref{lem:triangle} applied
+to \(c_0-c_0(\delta)\). Below \(\delta\) we have
+\[
+ c_0(q)\le 2q^{2-2a}w(q),\qquad
+ c_0(\delta)\ge c\,\delta^{2-a}w(\delta).
+\]
+The latter follows by restricting the mean to the stationary half
+on a fixed compact size interval of positive mass. With
+\(p_1=21/20\), write
+\[
+ A^2=\int_0^\delta b^2 c_0^2/w=O(\delta^{3-2a-p_1}),\qquad
+ B^2=\int_0^\delta b^2/w=O(\delta^{2a-1+p_1}).
+\]
+Splitting \(V(q)=V(\delta)+\int_q^\delta b z\), Cauchy--Schwarz
+bounds the absolute contribution below \(\delta\) by
+\(A\|z\|_w(|V(\delta)|+B\|z\|_w)\).
+Completing the square in \(V(\delta)\) gives
+\[
+ \int_0^\infty c_0 b z V\,\dd q
+ \ge-\left(AB+\frac{A^2}{2c_0(\delta)}\right)\|z\|_w^2
+ \ge-C(\delta+\delta^{1-a})\|z\|_w^2 .
+\]
+The constants are independent of \(\delta\) and of large \(\tau\).
+Choose \(\delta\) so small that the loss including \(aB_0\) uses
+at most half the scalar surplus, then take \(\tau\) large enough
+for monotonicity above \(\delta\). This proves \eqref{eq:late} with
+\(\lambda\) slightly larger than \(\gamma\).
+
+\subsection*{Separating the transported initial data}
+
+Let \(\chi\) be smooth, equal to 1 on \([0,1]\) and zero on
+\([2,\infty)\). Write
+\[
+ k(\tau,q)=\chi(q)h(0,qe^{-\tau}),\qquad z=h-k,\qquad
+ B(s)=s^{-1}+\int\min(1,x/s)\,\dd\mu_0(x).
+\]
+The added \(s^{-1}\) covers the stationary defect even for pure dust.
+By equal masses and
+\(\int x\,\dd\mu_*\le d_*\), we have
+\[
+ |k|+q|k'|\le C B(e^\tau).
+\]
+For the derivative use \(y e^{-y}\le\min(1,y)\).
+For \(q\le1\), integration along characteristics gives
+\[
+ z(\tau,q)=-\int_0^\tau \Xi'(v,qe^{v-\tau})\,\dd v .
+\]
+Indeed, at \(0<r\le1\) the bounds of Section~\ref{sec:compact}
+and \(y^j e^{-y}\le C_j H(y)\) give
+\[
+ |\Xi'(v,r)|+r|\Xi''(v,r)|
+ \le C(1-e^{-v})^{-a}r^{1-a}.
+\]
+Here the number of the moving law is at most
+\(1/[2(1-e^{-v})]\). This integrable singularity permits
+integration down to zero by narrow continuity, and differentiation
+in \(q\). Thus \(z\) has the endpoint bounds in \eqref{eq:late},
+locally uniformly for positive times. At infinity use the number
+bound directly.
+
+The equation for \(z\) is
+\[
+ (\partial_\tau+q\partial_q)z=-\mathcal L_\tau z
+       -\mathcal L_\tau k-q\chi'(q)h(0,qe^{-\tau}).
+\]
+The last two terms together have \(w\)-norm at most \(C B(e^\tau)\)
+for large \(\tau\). To see this, divide \(k\) by \(B(e^\tau)\).
+For the resulting input the first two operators in \eqref{eq:fractional}
+give \(O(q^{-a})\) and \(O(1)\) near zero. For the first, split at
+\(2q\) and use the derivative bound on the nearer piece. Their
+primitives are \(O(q^{1-a})\) and \(O(q)\), also directly from
+the last two formulas. Above 2 both operators vanish and the
+primitives are bounded. Thus the normalized output of
+\(\mathcal L_\tau\) is \(O(q^{1-a})\) at zero and \(O(q^{-1+a})\)
+at infinity, both square integrable with weight \(w\).
+
+Applying \eqref{eq:energy} to this forced equation and using
+\eqref{eq:late} gives, for \(\tau\ge u\) sufficiently large,
+\begin{equation}\label{eq:forced}
+ \|z(\tau)\|_w\le e^{-\lambda(\tau-u)}\|z(u)\|_w+
+ C\int_u^\tau e^{-\lambda(\tau-v)}B(e^v)\,\dd v .
+\end{equation}
+Indeed the derivative of half the squared norm is at most
+\(-\lambda\|z\|_w^2+C B(e^\tau)\|z\|_w\). One can first use
+\((\|z\|_w^2+\epsilon^2)^{1/2}\) and then let \(\epsilon\downarrow0\).
+
+\subsection*{Recovering the tail}
+
+By hypothesis \(R(v)\le C(s/v)^\gamma R(s)\) for \(1\le v\le s\).
+In particular \(s^{-1}=o(R(s))\). Since
+\(B(s)=s^{-1}(1+\int_0^s T(v)\,\dd v)\) and \(B(s)\ge T(s)\), integration
+using \(\gamma<1\) gives \(B=O(R)\) if and only if \(T=O(R)\).
+The same holds for little \(o\), by splitting at a fixed large size.
+Put \(Y(s)=\sup_{1\le v\le s} B(v)/R(v)\). Taking \(u\) fixed
+in \eqref{eq:forced}, for \(e^u\le t'\le s\) we have
+\begin{equation}\label{eq:remainder-rate}
+ \|z(\log t')\|_w\le C R(t')(1+Y(s)).
+\end{equation}
+This uses \(\gamma<\lambda\) to integrate the exponential.
+As \(w\ge q^{-1/2}\) and \(\|k(\log s)\|_X\le C B(s)\), the
+forward estimate follows whenever \(Y\) is bounded.
+
+For the converse fix \(0<\eta<0.075\) and observe the solution
+at scale \(t'=\eta s\). On \([\eta,2\eta]\) the initial frequency
+lies in \([1/s,2/s]\). Consequently
+\[
+ -k(\log(\eta s),q)\ge (1-e^{-1})B(s)-(1+2d_*)/s .
+\]
+On this band the square root of the integral of \(w\) is a constant
+times \(\eta^{-1/40}\), whereas the \(w\)-norm of \(h\) there is at
+most \(C\eta^{-11/40}\|h\|_X\). From \(k=h-z\) and
+\eqref{eq:remainder-rate} we obtain
+\begin{equation}\label{eq:recover}
+ B(s)\le C\left(s^{-1}+\eta^{-1/4}\|h(\log(\eta s))\|_X
+       +\eta^{1/40-\gamma}R(s)(1+Y(s))\right)
+\end{equation}
+for \(\eta s\ge e^u\), with \(C\) independent of \(\eta,s\).
+If the asserted \(X\)-bound holds, fix \(\eta\) so small that
+\(C\eta^{1/40-\gamma}<1/2\). Dividing by \(R(s)\) and taking
+the supremum up to \(s\), including the bounded initial range,
+gives \(Y(s)\le C_\eta+Y(s)/2\). This proves necessity.
+For little \(o\), if \(B=o(R)\), split \eqref{eq:forced} at a
+fixed large time. The earlier part is \(O(s^{-\lambda})=o(R(s))\)
+and the later part is bounded by an arbitrarily small multiple
+of \(R(s)\). Conversely, if \(\|h(\log s)\|_X=o(R(s))\), we already
+know \(Y\) is bounded. Divide \eqref{eq:recover} by \(R(s)\), take
+the upper limit at fixed \(\eta\), then send \(\eta\) to zero.
+
+Write \(\asymp\) for two-sided comparability.
+If \(T\asymp R\), then \(Y\) is bounded and \(B\ge c R\).
+Take \(\eta\) still smaller in \eqref{eq:recover} and use
+\(s^{-1}=o(R(s))\) to obtain
+\(\|h(\log(\eta s))\|_X\ge c_\eta R(s)\).
+Since \(R(\eta s)\le C\eta^{-\gamma}R(s)\), this gives the desired
+lower bound. Conversely suppose \(\|h(\log s)\|_X\asymp R(s)\).
+Then \(B(s)+\|z(\log s)\|_w=O(R(s))\) by the upper bounds.
+For \(v\ge1\), \(B(vs)\le B(s)/v+T(s)\) by splitting the defining
+integral at \(s\). Applying \eqref{eq:forced} from \(\log s\) to
+\(\log(Ls)\), we get, uniformly for \(L\ge1\) and large \(s\),
+\[
+ c L^{-\gamma}R(s)\le\|h(\log(Ls))\|_X
+ \le C\bigl(L^{-\lambda}R(s)+T(s)\bigr).
+\]
+Here \(\int_1^L(v/L)^\lambda\,\dd v/v^2\le L^{-\lambda}/(1-\lambda)\),
+and \(\|k(\log(Ls))\|_X\le C B(Ls)\). Fixing \(L\) large proves
+\(T(s)\ge c'R(s)\). This proves the equivalences, since the original
+normalization replaces \(s=1+t\) by \(1+Mt\).
+
+In particular convergence can be arbitrarily slow even with a
+data-dependent multiplicative constant. Given any positive
+\(r(s)\to0\), choose \(s_{j+1}\ge2s_j\), \(s_1\ge1\), with
+\(r(s)\le j^{-2}\) for \(s\ge s_j\). Give \(\mu_0\) mass
+\(1/(j(j+1))\) at \(s_{j+1}\) for \(j\ge1\). Then \(T=1/j\) on
+\((s_j,s_{j+1}]\). Any fixed dilation crosses a bounded number
+of jumps, so \(T(cs)/T(s)\to1\). Taking \(R=T\) shows that the
+error cannot be \(O(r(s))\).
+
+Some control across scales is essential for two-sided comparability.
+For instance, place mass \(e^{-(j-1)^2}-e^{-j^2}\) at \(e^{j^4}\),
+\(j\ge1\). This tail decays more slowly than every negative power,
+but its ratios across successive jumps are unbounded. No continuous
+function can be comparable to it on a half-line. The \(X\)-error is
+continuous at positive times by narrow continuity and the locally
+uniform bound \(|h|\le C\min(1,q^{-1})\).
+
+\subsection*{The leading error for regularly varying tails}
+
+Suppose \(T(cs)/T(s)\to c^{-\beta}\) for all \(c>0\), with \(T>0\)
+and \(0\le\beta\le\gamma\). Put \(\rho(\tau)=T(e^\tau)\).
+We will use
+\[
+ B(e^\tau)+\|z(\tau)\|_w=O(\rho(\tau)).
+\]
+Indeed choose \(\gamma<\sigma<\lambda\). Dyadic iteration gives
+\(T(v)\le C(s/v)^\sigma T(s)\) for \(1\le v\le s\), and the
+proof of \eqref{eq:remainder-rate} works with \(\sigma\) in place
+of \(\gamma\). Ratios \(\rho(\tau+u)/\rho(\tau)\) converge uniformly
+on bounded \(u\)-intervals by monotonicity and continuity of the limit.
+
+Freeze the mean at \(g_*\), writing \(\mathcal L_*\) for the resulting
+operator. The bound \eqref{eq:late} holds for it with the same
+\(\lambda\), by taking the stationary orbit and decreasing \(\lambda\)
+if necessary before choosing \(\sigma\). In the equation for \(z\)
+we now have
+\[
+ \begin{aligned}
+ (\partial_\tau+q\partial_q+\mathcal L_*)z&=G,\\
+ G&=-\mathcal L_* k-q\chi' h(0,qe^{-\tau})-(E^2+E_+E_-)' .
+ \end{aligned}
+\]
+Here \(E,E_\pm\) still denote the differences of the rescaled
+transforms. We show that \(G/\rho\) has a limit depending only on
+\(\beta\).
+
+First, for \(s=e^\tau\),
+\[
+ \frac{1-\int e^{-qx/s}\,\dd\mu_0(x)}{T(s)}
+ =q\int_0^\infty e^{-qv}\frac{T(sv)}{T(s)}\,\dd v
+ \longrightarrow \Gamma(1-\beta)q^\beta .
+\]
+The ratio is bounded by \(C\max(1,v^{-\sigma})\), even for
+\(sv<1\). Thus convergence holds also after a \(q\)-derivative at
+each \(q>0\). The stationary defect and its logarithmic derivative
+are \(O(q/s)\). Hence
+\[
+ k/\rho\longrightarrow k_\beta(q)=-\Gamma(1-\beta)\chi(q)q^\beta
+ \quad\text{in }X.
+\]
+The first two terms of \(G/\rho\) converge in the \(w\)-norm to
+\[
+ G_\beta=-\mathcal L_* k_\beta+\Gamma(1-\beta)q^{1+\beta}\chi'(q).
+\]
+Indeed the normalized inputs and their logarithmic derivatives
+are uniformly bounded. Dominated convergence in
+\eqref{eq:fractional} at fixed \(q>0\) and the square integrable
+bounds used for \eqref{eq:forced} apply. For the model law on
+\([1,\infty)\) with \(T(s)=s^{-\beta}\), \(0<\beta\le\gamma\),
+these two convergences have error \(O(s^{\beta-1})\). Only \(v<1/s\)
+contributes to the error in the tail integral, at most
+\(Cq s^{\beta-1}\) for \(q\le2\), also after logarithmic
+differentiation. The same operator bounds apply to this error.
+
+We next bound the quadratic term. In the variable \(y=\log q\),
+the \(L^2(\dd y)\)-norm of \(z\) is \(O(\rho)\). Indeed \(qw\)
+attains its minimum at \(0.15\), where it is at least
+\(\sqrt{0.15}\) since \(w\ge q^{-1/2}\).
+The first four derivatives of \(z\) in \(y\) are uniformly bounded
+by the Laplace formula and the cutoff. On an interval of length \(l\le1\) starting
+at any \(y\), the cubic Taylor polynomial has \(L^2\)-norm at most
+\(C(\rho+l^{9/2})\). Rescaling to unit length and using equivalence
+of norms for cubics gives
+\[
+ |z|+|\partial_y z|\le C(l^{-3/2}\rho+l^3)=O(\rho^{2/3})
+ \qquad(l=\rho^{2/9}).
+\]
+Adding \(k\) preserves this bound. At \(q\ge1\) the negative moments
+also give \(|h|+q|h'|\le Cq^{-40}\). Interpolating, we obtain
+\[
+ |h|+q|h'|\le C\rho^{3/5}\min(1,q^{-4}).
+\]
+After dividing by \(\rho^{3/5}\), \eqref{eq:fractional} bounds
+\(h_+,h_-\) by \(O(q^{-a}),O(1)\) at zero and by
+\(O(q^{-4-a}),O(q^{-4+a})\) at infinity, respectively. For the
+first integral split at \(2q\) and use the derivative on the near
+part. All three primitives are therefore bounded after the same
+division. At zero they are \(O(q),O(q^{1-a}),O(q)\) in the order
+\(E,E_+,E_-\). Thus
+\[
+ \|(E^2+E_+E_-)'\|_w=O(\rho^{6/5}),\qquad
+ G/\rho\longrightarrow G_\beta\quad\text{in the }w\text{-norm}.
+\]
+
+For \(0<\beta\le\gamma\) let \(Z(\tau)=e^{\beta\tau}z(\tau)\)
+for the model law. It is bounded in the \(w\)-norm and satisfies
+\[
+ (\partial_\tau+q\partial_q+\mathcal L_*-\beta)Z
+ =G_\beta+o(1)
+\]
+in that norm. Compare \(Z(\tau+v)\) and \(Z(\tau)\) for any \(v\ge0\).
+Writing \(r\) for the forcing error, apply \eqref{eq:forced}
+to the difference from time \(\tau/2\) with damping \(d=\lambda-\beta\).
+This gives
+\[
+ \sup_{v\ge0}\|Z(\tau+v)-Z(\tau)\|_w
+ \le C e^{-d\tau/2}+(2/d)\sup_{u\ge\tau/2}\|r(u)\|_w\to0 .
+\]
+Thus \(Z(\tau)\) has a limit \(Z_\beta\).
+
+For \(\beta=0\), let \(F_*(q)=\int H(qx)\,\dd g_*(x)\) and put
+\[
+ J(q)=-(qF_*'(q))',\qquad Z(\tau)=Z_0=J-k_0 .
+\]
+The stationary number measures \((D_m)_\#g_*\), of mass \(m\),
+have transform \(F_*(mq)\) by degree-zero homogeneity. This is the
+mass direction in the profile equation studied in \cite[\S~5]{WuWang}.
+Differentiation in \(m\) at 1, with a minus sign, gives
+\((q\partial_q+\mathcal L_*)J=0\). This follows also by dividing
+the polarized stationary equation by \(1-m\) and passing to the
+limit in \eqref{eq:fractional}, justified by the moments of \(g_*\)
+of all orders from Section~\ref{sec:limit} applied to compact data.
+Thus \(Z_0\) solves the displayed equation exactly with forcing
+\(G_0\), and satisfies the endpoint bounds in \eqref{eq:late} since
+\(J(0)=-1\) and \(J'\) is bounded at zero.
+
+For a general tail as above, fix \(A>0\). On
+\(\tau-A\le v\le\tau\) compare \(z(v)\) with
+\(\rho(\tau)e^{\beta(\tau-v)}Z(v)\).
+Their forcings for \(\partial_v+q\partial_q+\mathcal L_*\) differ
+by \(o(\rho(\tau))\) uniformly on this interval. The initial
+difference divided by \(\rho(\tau)\) has upper limit at most
+\(C e^{\beta A}\) with \(C\) independent of \(A\). Contraction gives
+\[
+ \limsup_{\tau\to\infty}\|z(\tau)/\rho(\tau)-Z(\tau)\|_w
+ \le C e^{-(\lambda-\beta)A}.
+\]
+Letting \(A\to\infty\) proves the limit in \(X\) with
+\(\Phi_\beta=k_\beta+Z_\beta\). It is nonzero since \(k_\beta\) is
+outside \(L^2(w\,\dd q)\) by \(2\beta<1/20\), whereas \(Z_\beta\)
+belongs to this space.
+
+\subsection*{What a nonzero limit forces}
+
+Suppose now that \(R\) satisfies the one-sided bound in the theorem
+and \(h(\log s)/R(s)\to\Psi\ne0\) in \(X\). By the equivalences,
+\(T\asymp R\) and \(\|z(\log s)\|_w\le C R(s)\).
+For large \(s\) this gives
+\[
+ c\min(1,v^{-\gamma})\le\frac{T(sv)}{R(s)}
+ \le C\max(1,v^{-\gamma})\qquad(v>0)
+\]
+by monotonicity of \(T\) and the one-sided bound, using also
+\(R(s)\ge c s^{-\gamma}\) when \(sv\) is bounded.
+From any sequence \(s\to\infty\) extract a subsequence on which
+these nonincreasing functions converge at continuity points of
+a nonincreasing function \(u\), by diagonalization on the rationals.
+Write
+\[
+ D_u(q)=q\int_0^\infty e^{-qv}u(v)\,\dd v .
+\]
+The tail integral used above and dominated convergence give
+\(k(\log s)/R(s)\to-\chi D_u\) in \(X\) along the subsequence.
+Hence \(\|\Psi+\chi D_u\|_w\le C\), by restricting first to compact
+frequency intervals. This bound is independent of the subsequence.
+
+For each fixed \(l>0\), the ratios \(R(ls)/R(s)\) are bounded above
+and away from zero by comparison with \(T\). Pass to a further
+subsequence on which the ratio tends to \(b_u(l)>0\).
+The limit at scales \(ls\) is \(u(lv)/b_u(l)\) at continuity points.
+Consequently
+\[
+ \|\Psi+\chi D_u(\cdot/l)/b_u(l)\|_w\le C .
+\]
+Compare this bound for any two limits \(u_1,u_2\). On \(q=lr\)
+with \(r\) in a compact interval \(I\subset(0,\infty)\) and \(l\)
+small, \(\chi=1\) and \(w(q)\) is a constant times \(q^{-21/20}\).
+Subtracting and using \(b_{u_1}(l)\le C l^{-\gamma}\) yields
+\[
+ \left\|D_{u_1}-\frac{b_{u_1}(l)}{b_{u_2}(l)}D_{u_2}\right\|_{L^2(I)}
+ \le C_I l^{1/40-\gamma}.
+\]
+Thus the two continuous positive functions are proportional on every
+such interval and hence globally. But their difference near zero is
+in \(L^2(w\,\dd q)\), while each is at least \(c q^\gamma\) there
+by integration over \([1/q,2/q]\). They must coincide.
+
+Denote the common transform by \(D\). Applying uniqueness also to
+the dilated subsequences gives \(D(q/l)=b_u(l)D(q)\) for all
+\(q,l>0\). Thus \(D(q)/D(1)\) is continuous and multiplicative.
+It equals \(q^\beta\) for some \(0\le\beta\le\gamma\) by the bounds
+at zero. The unique inverse is
+\(u(v)=D(1)v^{-\beta}/\Gamma(1-\beta)\) almost everywhere. Indeed
+the transforms determine the finite measures \(e^{-v}u(v)\,\dd v\)
+by the polynomial argument in Section~\ref{sec:compact}.
+Monotonicity and continuity of this inverse give convergence at
+every \(v>0\) along the full family. Taking \(v=1\) proves the
+positive limit of \(T/R\), and dividing by this value gives
+regular variation of \(T\). The forward result identifies \(\Psi\).
+
+\subsection*{Two other weights}
+
+For any fixed \(\tau>0\), \(h(\tau)\) belongs to \(L^2(w\,\dd q)\)
+exactly when \(\int_1^\infty v^{1/20}B(v)^2\,\dd v/v<\infty\).
+Indeed \(z\) belongs to this space, and at \(q\le1\) the initial
+mass defect in \(k\) is comparable to \(B(e^\tau/q)-qe^{-\tau}\),
+while the stationary defect is \(O(q)\). This explains why the subtraction
+is needed even for some algebraically decaying tails.
+
+Now suppose \(T(s)=O(s^{-\beta})\) for some \(\beta>0\).
+Choose \(0<c<d<\min(\beta,\lambda)\). Then \(B(s)=O(s^{-d})\),
+\(\|z(\log s)\|_w=O(s^{-d})\), and \(k=O((q/s)^d)\) on \(q\le1\).
+Thus \(\int_0^1 w_J h^2\,\dd q=O(s^{-2d})\) since \(w_J\le Cw\)
+there. On \(q\ge1\), convergence of all negative moments gives
+\(|h|\le C_j q^{-j}\) for each integer \(j\ge1\), uniformly at
+large times. With \(\theta=c/d\), H\"older's inequality gives
+\[
+ \int_1^\infty h^2\,\dd q
+ \le \|h\|_X^{2\theta}
+ \left(\int_1^\infty q^{\theta/(2-2\theta)}h^2\,\dd q\right)^{1-\theta}
+ =O(s^{-2c}).
+\]
+This gives the stated rate with \(w_J=3+1/q\).
+
+\subsection*{The obstruction from time translation}
+
+At unit mass fix \(b>0\), \(b\ne1\), and take
+\(n_t=(t+b)^{-1}(D_{t+b})_\#g_*\). The initial mass tail is
+\(o(s^{-j})\) for every \(j>0\), since the profile has moments
+of all positive orders. Yet
+\[
+ s h(\log s,q)
+ =s\bigl[F_*'((1+(b-1)/s)q)-F_*'(q)\bigr]
+ \longrightarrow (b-1)q F_*''(q)\quad\text{in }X .
+\]
+Indeed, by the mean value theorem and the profile moments the
+left side is bounded by \(C_b\min(q,q^{-1})\) for large \(s\).
+The limit is nonzero. Thus the little \(o\) and two-sided
+equivalences fail for \(R(s)=s^{-1}\), and even the big \(O\)
+equivalence fails for \(R(s)=s^{-\beta}\) with \(\beta>1\).
 
 \appendix
 \section{Generator signs for a pair of atomic laws}\label{sec:atomic}
@@ -1350,21 +2340,46 @@ the input.
 \section*{Scope of verification}
 
 The proof of convergence is analytic. The accompanying
-\texttt{verify.py} checks the moment constant in
-\eqref{eq:moments}, the polynomial coefficients and elementary bounds
-in Section~\ref{sec:scalar}, the binomial remainder and the nine
-interval inequalities with outward rounding. It reproduces all nine
-six-decimal lower bounds in Section~\ref{sec:derivative} and identifies
-the smallest one. It also checks the separate atomic example in
-Appendix~\ref{sec:atomic}. Run it from the directory containing the
-script with Python 3.8 or later and assertions enabled.
+\texttt{verify.py} checks the moment constant in \eqref{eq:moments},
+the polynomial coefficients and elementary bounds in
+Section~\ref{sec:scalar} and the atomic example in
+Appendix~\ref{sec:atomic}. It independently checks all nine intervals
+in Section~\ref{sec:derivative} as follows.
+
+Split \([0,1]\) at the interior points \(c_i/\ell\). On each piece
+\([u,v]\) with interior slope \(p\), sum the first expression below.
+Add the second just once for the whole interval.
+\[
+ \sum_{n=1}^{64} b_n p\frac{v^{n+1-p}-u^{n+1-p}}{n+1-p},
+ \qquad
+ \frac{(21/20)\,66}{66-21/20}
+ \left(\frac12-\sum_{n=1}^{64}\frac{b_n}{n+1}\right).
+\]
+Indeed the unweighted tail in parentheses follows from
+\(\int_0^1\Delta(v)\,\dd v=1/2\). With the largest slope \(21/20\),
+the ratio of weighted to unweighted integrals of \(v^n\) is
+\((21/20)(n+1)/(n+1-21/20)\), bounded by the prefactor for \(n\ge65\).
+Factor \(y^{n+1-p}=y^{n-1}y^{2-p}\). Bracket each fractional power
+\(y^{m/d}\) between consecutive multiples of \(10^{-10}\) by comparing
+integer \(d\)-th powers after clearing denominators. Taking lower
+endpoints for subtractions and upper ones for additions gives
+\(J_0(\ell)<C_\ell\). Using these caps, the exact \(S_8(D\ell)\) and
+upper endpoints for \(r^{2/3}\) in \eqref{eq:middle} reproduces every
+\(g_\ell\) on rounding down to millionths and identifies the minimum.
+Repeating the integral bound with 192 terms (replacing 66 by 194)
+also verifies all nine \(B_\ell/1000\). The script checks the improved
+row at \(0.44\) and the two Taylor bounds for the moment gain.
+
+Run the script from its directory with Python 3.8 or later and
+assertions enabled.
 \begin{verbatim}
 OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 \end{verbatim}
 The script uses only the standard library. No finite
-sampling of solutions enters the argument. The exponential inequality
-in Section~\ref{sec:limit} is applied only to entire limiting paths.
-No rate uniform over the original finite-mass data is asserted.
+sampling of solutions enters the argument. The contraction on the whole
+time line and the estimates for original solutions in
+Section~\ref{sec:rates} are analytic. The rates depend on the initial
+tail, with no rate uniform over all finite-mass data.
 
 \section*{Author contributions and AI disclosure}
 
@@ -1376,7 +2391,8 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 J.~A. Ca\~nizo, B.~Lods and S.~Throm,
 Contractivity for Smoluchowski's coagulation equation with solvable
 kernels,
-\href{https://arxiv.org/abs/2003.11848}{arXiv:2003.11848} (2020).
+\href{https://doi.org/10.1112/blms.12417}{\emph{Bull. Lond. Math. Soc.}}
+\textbf{53} (2021), 248--258.
 
 \bibitem{CanizoThrom}
 J.~A. Ca\~nizo and S.~Throm,
@@ -1422,7 +2438,7 @@ Sean Litsey,
 Uniqueness of self-similar profiles for Smoluchowski's coagulation
 equation with kernels \(x^\alpha y^\beta+x^\beta y^\alpha\),
 \(\alpha\le0\),
-\href{https://hexagonmath.org/abs/2612.11411v1}{Hexagon 2612.11411v1},
+\href{https://hexagonmath.org/2612.11411v1}{Hexagon 2612.11411v1},
 December 29, 2026.
 
 \bibitem{MenonPego}
@@ -1448,6 +2464,13 @@ Uniqueness of self-similar solutions to Smoluchowski's coagulation
 equations for kernels that are close to constant,
 \emph{J. Stat. Phys.} \textbf{157} (2014), 158--181.
 
+\bibitem{PengWuTails}
+Qian Peng and Peiwei Wu,
+Dynamical scaling at nonzero homogeneity and the Brownian fat-tail
+threshold for Smoluchowski's coagulation equation,
+Zenodo, December 30, 2026.
+\href{https://doi.org/10.5281/zenodo.25786866}{doi:10.5281/zenodo.25786866}.
+
 \bibitem{Smoluchowski}
 M.~von Smoluchowski,
 Versuch einer mathematischen Theorie der Koagulationskinetik
@@ -1461,6 +2484,12 @@ Stability and uniqueness of self-similar profiles in \(L^1\) spaces
 for perturbations of the constant kernel in Smoluchowski's coagulation
 equation,
 \emph{Comm. Math. Phys.} \textbf{383} (2021), 1361--1407.
+
+\bibitem{ThromMeasures}
+S.~Throm,
+Uniqueness of measure solutions for multi-component coagulation
+equations,
+\href{https://arxiv.org/abs/2303.00775v2}{arXiv:2303.00775v2} (2023).
 
 \bibitem{WuWang}
 Haoyuan Wu and Zechen Wang,

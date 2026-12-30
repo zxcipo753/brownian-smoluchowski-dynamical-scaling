@@ -2,7 +2,7 @@
   "title": "Global Dynamical Scaling for Smoluchowski's Coagulation Equation with the Brownian Kernel",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publication_date": "2026-12-30",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For Smoluchowski's coagulation equation with the Brownian kernel, we prove existence of mass-conserving weak solutions from arbitrary nonnegative Radon measures of finite positive mass M. For every such solution, dividing sizes by 1 + Mt gives narrow convergence of the normalized mass law on (0, ∞) to the same stationary probability law. The argument requires neither smoothness nor compact support of the data and assumes no uniqueness of the initial value problem. Time translates in logarithmic time yield entire limiting paths whose number measures have uniformly bounded second moments. A four-slope weight gives exponential contraction of the squared distance between the mass Laplace transforms of these paths. This gives no uniform rate for the original solutions. The proof also derives uniqueness of the unit-mass stationary number measure for smooth compactly supported tests with finite Lebesgue collision integrals.\n\nverify.py checks the finite scalar inequalities and the generator signs in the atomic example using rational arithmetic.",
+  "description": "For Smoluchowski's coagulation equation with the Brownian kernel, we prove existence and uniqueness of mass-conserving weak solutions from any nonnegative Radon measure of finite positive mass M. For every such solution, dividing sizes by s = 1 + Mt gives narrow convergence of the normalized mass law on (0, ∞) to the same probability law. The stationary profile at unit mass is unique. Each probability on [0, ∞) determines a unique evolution from that mass trace, with narrow continuous dependence.\n\nIn the mass Laplace transform norm L²(q^(-1/2) dq), convergence at rate O(s^(-β)) for 0 < β ≤ 1/60 is equivalent to an initial mass fraction in [s, ∞) of order O(s^(-β)). The criterion extends to a class of slower rates and to little o and two-sided bounds. When the initial mass fraction is regularly varying with index -β, 0 ≤ β ≤ 1/60, the error divided by that fraction converges in the same norm to a nonzero function depending only on β. Conversely, a nonzero limit under the stated power bound forces regular variation of the initial mass fraction. There is no uniform rate over all finite-mass data. The argument combines a second moment bound on entire limiting paths with a weighted comparison and a separation of the transported initial transform.\n\nThe accompanying Python script checks finite scalar bounds and two generator signs by rational arithmetic.",
   "keywords": [
     "Smoluchowski coagulation equation",
     "Brownian kernel",

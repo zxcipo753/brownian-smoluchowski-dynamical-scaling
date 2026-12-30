@@ -13,6 +13,11 @@ if not __debug__:
 a = R(1, 3)
 moment = R(47, 10)
 margin = R(1, 1000)
+path_moment = R(17, 4)
+form_margin = R(1, 400)
+path_margin = R(1, 60)
+assert 4 + 2*a*a*(path_moment/2-1) == path_moment < moment
+assert 0 < a*a < 1 and path_margin < R(1, 40)
 cuts = (R(15, 100), R(28, 100), R(44, 100))
 powers = (R(21, 20), R(4, 5), R(5, 8), R(1, 2))
 assert powers[0] > powers[1] > powers[2] > powers[3] > a
@@ -108,6 +113,8 @@ assert (1-cuts[2])*(1+cuts[2]/2)**3 > 1
 assert (R(3, 10)*R(21, 38))**2 * cuts[2]**3 < R(1, 20)**2
 assert 2*(1-1/exp_sum(moment, 8))/moment > R(2, 5)
 assert R(2, 5)-R(1, 4)-R(3, 8)*R(1, 2)*R(7, 6)*R(2, 5)-R(1, 20) > margin
+assert 2*(1-1/exp_sum(moment, 8))/moment > R(41, 100)
+assert R(41, 100)-R(1, 4)-R(7, 80)-R(1, 20) > path_margin
 print("PASS  derivative remainder: Gamma, pointwise bound and large-q estimate")
 
 
@@ -131,19 +138,19 @@ def enclosure(x, power):
 
 # Integral of ((1-v)^(-1/3)-1) times p(qv)*v^(-p(qv)).
 # Positive binomial series, with all omitted powers majorized at p=21/20.
-N = 64
 binom = [R(1)]
-for n in range(1, N+1):
+for n in range(1, 193):
     binom.append(binom[-1]*(n-1+a)/n)
 assert min(binom) > 0
-unweighted = R(1, 2)-sum(binom[n]/(n+1) for n in range(1, N+1))
-assert unweighted > 0
-# Cross-check the tail by telescoping b_n - b_(n+1) = (1-a)*b_n/(n+1).
-assert unweighted == binom[N]*(N+a)/(N+1)/(1-a)
-tail = unweighted * powers[0]*(N+2)/(N+2-powers[0])
 
 
-def J_upper(q):
+def J_upper(q, N=64):
+    assert 1 <= N < len(binom)
+    unweighted = R(1, 2)-sum(binom[n]/(n+1) for n in range(1, N+1))
+    assert unweighted > 0
+    # Cross-check by telescoping b_n - b_(n+1) = (1-a)*b_n/(n+1).
+    assert unweighted == binom[N]*(N+a)/(N+1)/(1-a)
+    tail = unweighted * powers[0]*(N+2)/(N+2-powers[0])
     endpoints = [R(0)] + [min(R(1), b/q) for b in cuts if b < q] + [R(1)]
     assert 2 <= len(endpoints) <= 5
     total = tail
@@ -164,6 +171,9 @@ assert R(3, 10)*(R(1, 2)+R(81, 100)) < R(2, 5)
 assert 1 + moment*cuts[0] <= 2
 t = R(4, 15)
 assert (powers[0]-1)/2 + t**3 - R(2, 5)*t**2 > margin
+assert 2/(1 + moment*cuts[0]) >= R(7, 6)
+t = R(8, 35)
+assert (powers[0]-1)/2 + R(7, 6)*t**3 - R(2, 5)*t**2 > path_margin
 
 grid = tuple(R(k, 100) for k in (15, 20, 28, 33, 44, 46, 50, 60, 76, 100))
 caps = tuple(R(k, 1000) for k in (804, 710, 663, 601, 545, 525, 500, 462, 427))
@@ -188,7 +198,26 @@ assert grid[tightest:tightest+2] == (R(44, 100), R(46, 100))
 assert R(floors[tightest], 10**6) - margin == R(782, 10**6)
 print("PASS  small q and all 9 intervening intervals,"
       f" least middle bound 0.{floors[tightest]:06d} on [0.44,0.46)")
-print("PASS  scalar coercivity margin 1/1000 on (0,infinity)")
+
+# A second truncation checks the hand bounds independently of the jump table.
+hand = (804, 710, 661, 596, 540, 523, 494, 457, 425)
+assert len(hand) == len(caps)
+for j, bound in enumerate(hand):
+    assert J_upper(grid[j], 192) < R(bound, 1000) <= caps[j]
+    if j != tightest:
+        assert R(floors[j], 10**6) > form_margin
+rho = R(595898, 10**6)
+assert rho**3 >= grid[tightest+1]**2
+assert hand[tightest] == 540
+assert R(371712, 10**6)-R(1, 4)-R(9, 400)-R(3, 10)*rho*R(540, 1000) > form_margin
+assert R(371712, 10**6) <= 2*(1-1/exp_sum(moment*cuts[2], 8))/moment
+for q, gain, rows in ((cuts[0], R(65, 10000), floors[:2]),
+                      (cuts[1], R(159, 10000), floors[2:])):
+    extra = 2*((1-exp_sum(-path_moment*q, 8))/path_moment
+               - (1-exp_sum(-moment*q, 7))/moment)
+    assert extra > gain
+    assert R(min(rows), 10**6) + gain > path_margin
+print("PASS  coercivity margins 1/400 and 1/60 with the respective moment bounds")
 
 # Independent generator check for the atomic pair in Appendix A.
 # Each dictionary represents a finite sum of exp(-q*z).
