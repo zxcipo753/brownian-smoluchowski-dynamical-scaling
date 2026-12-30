@@ -1,0 +1,33 @@
+{
+  "title": "Global Dynamical Scaling for Smoluchowski's Coagulation Equation with the Brownian Kernel",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For Smoluchowski's coagulation equation with the Brownian kernel, every mass-conserving weak solution from a nonnegative Radon measure of finite positive mass M converges after self-similar rescaling to a unique unit-mass stationary profile. After division of sizes by 1 + Mt, the normalized mass laws converge narrowly on (0, ∞), independently of the initial data and the choice of solution. Time translates in logarithmic time yield entire limiting paths with a uniform second moment bound for their number measures. A piecewise power weight gives exponential contraction of the squared distance between the Laplace transforms of their mass laws. This forces all limiting paths to coincide with a single constant path. The proof includes existence of weak solutions and derives stationary uniqueness without a perturbative stability assumption.\n\nverify.py checks the finite scalar inequalities and the generator signs in the atomic example using rational arithmetic.",
+  "keywords": [
+    "Smoluchowski coagulation equation",
+    "Brownian kernel",
+    "dynamical scaling",
+    "self-similar solutions",
+    "Laplace transforms"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/brownian-smoluchowski-dynamical-scaling",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}
